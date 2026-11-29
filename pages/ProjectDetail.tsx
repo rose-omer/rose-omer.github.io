@@ -4,6 +4,7 @@ import { portfolioData } from '../data';
 import { ArrowLeft, ArrowRight, Github, ExternalLink, CheckCircle2, Download } from 'lucide-react';
 import ProjectCover from '../components/ProjectCover';
 import ImageLightbox from '../components/ImageLightbox';
+import NotFound from './NotFound';
 
 const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -15,13 +16,12 @@ const ProjectDetail: React.FC = () => {
 
   if (!project) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4">
-        <h2 className="text-3xl font-bold text-white mb-4">Proje Bulunamadı</h2>
-        <p className="text-slate-400 mb-8">Aradığınız proje mevcut değil veya kaldırılmış olabilir.</p>
-        <Link to="/projects" className="bg-primary px-6 py-3 rounded-lg text-white font-medium hover:bg-indigo-600 transition-colors">
-          Projelere Dön
-        </Link>
-      </div>
+      <NotFound
+        title="Proje Bulunamadı"
+        message="Aradığınız proje mevcut değil veya kaldırılmış olabilir."
+        to="/projects"
+        linkLabel="Projelere Dön"
+      />
     );
   }
 
