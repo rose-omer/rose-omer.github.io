@@ -71,7 +71,8 @@ const Projects: React.FC = () => {
 
       <p className="sr-only" role="status">{projects.length} proje gösteriliyor</p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Kartlar kaydırma çapası olmasın; yoksa filtre değişince tarayıcı sayfayı kaydırır. */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 [overflow-anchor:none]">
         {projects.map((project) => (
           <div
             key={project.id}
