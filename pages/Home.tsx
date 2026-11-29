@@ -60,6 +60,8 @@ const Home: React.FC = () => {
     { value: String(portfolioData.certificates.length), label: 'Sertifika / Bootcamp', color: 'text-violet-400' },
     { value: '2', label: 'Sahada Çalışan AI Ürünü', color: 'text-orange-400' },
   ];
+  const [lead, ...others] = portfolioData.projects.slice(0, 4);
+  const remaining = portfolioData.projects.length - 4;
   const projectsBtn = useMagnetic<HTMLAnchorElement>();
   const contactBtn = useMagnetic<HTMLAnchorElement>();
 
@@ -165,26 +167,47 @@ const Home: React.FC = () => {
             Tümünü Gör <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {portfolioData.projects.slice(0, 3).map((project) => (
+        {/* Bento: ilk proje büyük kartta, sonraki üçü küçük kartlarda, sonda kalan proje sayısı. */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Link to={`/project/${lead.id}`} className="group block rounded-xl md:col-span-2 lg:row-span-2">
+            <TiltCard className="bg-slate-800 rounded-xl overflow-hidden border border-primary/40 group-hover:border-primary group-hover:shadow-lg group-hover:shadow-primary/10 h-full flex flex-col">
+              <ProjectCover project={lead} className="h-64 lg:h-auto lg:flex-1 lg:min-h-[18rem]" panOnHover />
+              <div className="p-6 lg:p-8 flex flex-col">
+                <span className="text-xs font-semibold uppercase tracking-wider text-accent mb-2">{lead.category}</span>
+                <h3 className="text-2xl lg:text-3xl font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors">{lead.title}</h3>
+                <p className="text-slate-400 mb-5">{lead.shortDescription}</p>
+                <div className="flex flex-wrap gap-2">
+                  {lead.technologies.slice(0, 5).map((tech) => (
+                    <span key={tech} className="text-xs font-medium px-2 py-1 rounded bg-slate-700 text-slate-300">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </TiltCard>
+          </Link>
+          {others.map((project) => (
             <Link to={`/project/${project.id}`} key={project.id} className="group block h-full rounded-xl">
               <TiltCard className="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/10 h-full flex flex-col">
-                <ProjectCover project={project} className="h-48" panOnHover />
-                <div className="p-6 flex-1 flex flex-col">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-accent mb-2">{project.category}</span>
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">{project.title}</h3>
-                  <p className="text-slate-400 text-sm mb-4 line-clamp-2">{project.shortDescription}</p>
-                  <div className="mt-auto flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 3).map((tech) => (
-                      <span key={tech} className="text-xs font-medium px-2 py-1 rounded bg-slate-700 text-slate-300">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <ProjectCover project={project} className="h-36" panOnHover />
+                <div className="p-5 flex-1 flex flex-col">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-accent mb-1">{project.category}</span>
+                  <h3 className="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">{project.title}</h3>
                 </div>
               </TiltCard>
             </Link>
           ))}
+          {remaining > 0 && (
+            <Link
+              to="/projects"
+              className="group flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-600 bg-slate-800/40 p-8 text-center hover:border-primary/60 hover:bg-slate-800 transition-colors"
+            >
+              <span className="text-4xl font-bold text-white tabular-nums">+{remaining}</span>
+              <span className="flex items-center gap-1 text-indigo-300 group-hover:text-accent font-medium">
+                proje daha <ArrowRight size={16} className="motion-safe:group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              </span>
+            </Link>
+          )}
         </div>
       </section>
     </div>
