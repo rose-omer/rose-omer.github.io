@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -7,7 +7,11 @@ import About from './pages/About';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Contact from './pages/Contact';
-import ChatWidget from './components/ChatWidget';
+import CursorTrail from './components/CursorTrail';
+import NotFound from './pages/NotFound';
+
+// Sohbet ve Gemini kütüphanesi ayrı parçada; anahtar yoksa hiç indirilmez.
+const ChatWidget = lazy(() => import('./components/ChatWidget'));
 
 // Sayfa değişince başa kaydır.
 function ScrollToTop() {
@@ -16,6 +20,16 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+// Sayfa değişince yeni sayfa hafifçe aşağıdan belirir.
+function PageTransition({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="motion-safe:animate-page-in">
+      {children}
+    </div>
+  );
 }
 
 // Anahtar yoksa sohbet düğmesi gösterilmez; ziyaretçi bozuk bir özellik görmez.
@@ -38,16 +52,24 @@ function App() {
         </a>
         <Navbar />
         <main id="main" tabIndex={-1} className="flex-grow focus:outline-none">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/project/:id" element={<ProjectDetail />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
+          <PageTransition>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/project/:id" element={<ProjectDetail />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </PageTransition>
         </main>
         <Footer />
-        {chatEnabled && <ChatWidget />}
+        {chatEnabled && (
+          <Suspense fallback={null}>
+            <ChatWidget />
+          </Suspense>
+        )}
+        <CursorTrail />
       </div>
     </Router>
   );
