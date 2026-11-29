@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Menu, X, Code2, Github, Download } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { portfolioData } from '../data';
+import ScrollProgress from './ScrollProgress';
 
 const navLinks = [
   { name: 'Ana Sayfa', path: '/' },
@@ -18,6 +19,30 @@ const Navbar: React.FC = () => {
   const isActive = (path: string) =>
     location.pathname === path || (path === '/projects' && location.pathname.startsWith('/project/'));
 
+  // Masaüstü menüde etkin bağlantının konumu ve genişliği.
+  const deskLinks = useRef<HTMLDivElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [pillReady, setPillReady] = useState(false);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const active = deskLinks.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      setPill(active && active.offsetWidth ? { left: active.offsetLeft, width: active.offsetWidth } : null);
+    };
+    measure();
+    // Menü görünür olunca ya da yazı tipi yüklenince genişlik değişir.
+    const ro = new ResizeObserver(measure);
+    if (deskLinks.current) ro.observe(deskLinks.current);
+    return () => ro.disconnect();
+  }, [location.pathname]);
+
+  // İlk konumda kayma olmasın; geçiş ilk ölçümden sonra açılır.
+  useEffect(() => {
+    if (!pill || pillReady) return;
+    const id = requestAnimationFrame(() => setPillReady(true));
+    return () => cancelAnimationFrame(id);
+  }, [pill, pillReady]);
+
   const linkClass = (path: string, base: string) =>
     `${base} rounded-md font-medium transition-colors ${
       isActive(path) ? 'bg-primary text-white' : 'text-slate-300 hover:bg-slate-700 hover:text-white'
@@ -33,16 +58,26 @@ const Navbar: React.FC = () => {
           </Link>
 
           <div className="hidden md:flex items-center gap-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                aria-current={isActive(link.path) ? 'page' : undefined}
-                className={linkClass(link.path, 'px-3 py-2 text-sm')}
-              >
-                {link.name}
-              </Link>
-            ))}
+            <div ref={deskLinks} className="relative flex items-center gap-2">
+              {/* Etkin sayfa işareti: sayfa değişince yeni bağlantının arkasına kayar. */}
+              <span
+                className={`absolute top-0 h-full rounded-md bg-primary ${pillReady ? 'transition-[left,width] duration-300 ease-out' : ''}`}
+                style={{ left: pill?.left ?? 0, width: pill?.width ?? 0, opacity: pill ? 1 : 0 }}
+                aria-hidden="true"
+              />
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  aria-current={isActive(link.path) ? 'page' : undefined}
+                  className={`relative px-3 py-2 text-sm rounded-md font-medium transition-colors ${
+                    isActive(link.path) ? 'text-white' : 'text-slate-300 hover:bg-slate-700 hover:text-white'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
             <a
               href={portfolioData.github}
               target="_blank"
@@ -115,6 +150,7 @@ const Navbar: React.FC = () => {
           </div>
         </div>
       )}
+      <ScrollProgress />
     </nav>
   );
 };

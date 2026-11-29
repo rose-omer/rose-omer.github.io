@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { portfolioData } from '../data';
 import { Link } from 'react-router-dom';
 import { Github, ExternalLink, Download } from 'lucide-react';
 import ProjectCover from '../components/ProjectCover';
+import TiltCard from '../components/TiltCard';
+import { motionAllowed } from '../utils/motion';
 
 const ALL = 'Tümü';
 const categories = [ALL, ...Array.from(new Set(portfolioData.projects.map((p) => p.category)))];
@@ -10,6 +12,35 @@ const categories = [ALL, ...Array.from(new Set(portfolioData.projects.map((p) =>
 const Projects: React.FC = () => {
   const [active, setActive] = useState(ALL);
   const projects = active === ALL ? portfolioData.projects : portfolioData.projects.filter((p) => p.category === active);
+
+  // Filtre geçişi (FLIP): kalan kartlar eski yerinden yenisine kayar, yeni gelen kart belirir.
+  const cardEls = useRef(new Map<string, HTMLDivElement>());
+  const oldRects = useRef(new Map<string, DOMRect>());
+
+  const choose = (category: string) => {
+    if (category === active) return;
+    oldRects.current.clear();
+    cardEls.current.forEach((el, id) => oldRects.current.set(id, el.getBoundingClientRect()));
+    setActive(category);
+  };
+
+  useLayoutEffect(() => {
+    if (!motionAllowed() || oldRects.current.size === 0) return;
+    cardEls.current.forEach((el, id) => {
+      const old = oldRects.current.get(id);
+      if (!old) {
+        el.animate([{ opacity: 0, transform: 'scale(0.95)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+        return;
+      }
+      const now = el.getBoundingClientRect();
+      const dx = old.left - now.left;
+      const dy = old.top - now.top;
+      if (dx || dy) {
+        el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      }
+    });
+    oldRects.current.clear();
+  }, [active]);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -25,7 +56,7 @@ const Projects: React.FC = () => {
           <button
             key={c}
             type="button"
-            onClick={() => setActive(c)}
+            onClick={() => choose(c)}
             aria-pressed={active === c}
             className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
               active === c
@@ -38,11 +69,21 @@ const Projects: React.FC = () => {
         ))}
       </div>
 
+      <p className="sr-only" role="status">{projects.length} proje gösteriliyor</p>
+
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project) => (
-          <article key={project.id} className="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 flex flex-col hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 group">
+          <div
+            key={project.id}
+            ref={(el) => {
+              if (el) cardEls.current.set(project.id, el);
+              else cardEls.current.delete(project.id);
+            }}
+          >
+          <TiltCard className="h-full rounded-2xl">
+          <article className="h-full bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 flex flex-col hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 group">
             <Link to={`/project/${project.id}`} tabIndex={-1} aria-hidden="true">
-              <ProjectCover project={project} className="h-56" imgClassName="transition-transform duration-700 group-hover:scale-105" />
+              <ProjectCover project={project} className="h-56" panOnHover />
             </Link>
 
             <div className="p-6 flex-1 flex flex-col">
@@ -91,6 +132,8 @@ const Projects: React.FC = () => {
               </div>
             </div>
           </article>
+          </TiltCard>
+          </div>
         ))}
       </div>
     </div>

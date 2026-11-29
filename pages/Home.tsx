@@ -3,6 +3,10 @@ import { ArrowRight, Database, Download, Github, Layout, Linkedin, ScanEye } fro
 import { Link } from 'react-router-dom';
 import { portfolioData } from '../data';
 import ProjectCover from '../components/ProjectCover';
+import TiltCard from '../components/TiltCard';
+import ScrambleText from '../components/ScrambleText';
+import CountUp from '../components/CountUp';
+import { useMagnetic } from '../hooks/useMagnetic';
 
 const focusAreas = [
   {
@@ -56,6 +60,8 @@ const Home: React.FC = () => {
     { value: String(portfolioData.certificates.length), label: 'Sertifika / Bootcamp', color: 'text-violet-400' },
     { value: '2', label: 'Sahada Çalışan AI Ürünü', color: 'text-orange-400' },
   ];
+  const projectsBtn = useMagnetic<HTMLAnchorElement>();
+  const contactBtn = useMagnetic<HTMLAnchorElement>();
 
   return (
     <div className="flex flex-col gap-16 pb-12">
@@ -70,16 +76,16 @@ const Home: React.FC = () => {
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 text-balance">
             Merhaba, ben{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-accent">{portfolioData.name}</span>
+            <ScrambleText text={portfolioData.name} className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-accent" />
           </h1>
           <p className="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
             {portfolioData.tagline}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/projects" className="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-indigo-500 text-white rounded-lg font-medium transition-colors shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2">
+            <Link ref={projectsBtn} to="/projects" className="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-indigo-500 text-white rounded-lg font-medium transition-[color,background-color,border-color,transform] duration-200 ease-out shadow-lg shadow-indigo-500/20 flex items-center justify-center gap-2">
               Projelerimi Gör <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <Link to="/contact" className="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-lg font-medium transition-colors flex items-center justify-center">
+            <Link ref={contactBtn} to="/contact" className="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-lg font-medium transition-[color,background-color,border-color,transform] duration-200 ease-out flex items-center justify-center">
               İletişime Geç
             </Link>
           </div>
@@ -143,7 +149,7 @@ const Home: React.FC = () => {
               {stats.map((s) => (
                 <div key={s.label} className="bg-slate-900/50 p-6 rounded-2xl border border-slate-700 text-center flex flex-col-reverse">
                   <dt className="text-xs text-slate-400 uppercase tracking-wider font-bold">{s.label}</dt>
-                  <dd className={`text-3xl font-bold ${s.color} mb-1`}>{s.value}</dd>
+                  <dd className={`text-3xl font-bold tabular-nums ${s.color} mb-1`}><CountUp value={s.value} /></dd>
                 </div>
               ))}
             </dl>
@@ -162,8 +168,8 @@ const Home: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {portfolioData.projects.slice(0, 3).map((project) => (
             <Link to={`/project/${project.id}`} key={project.id} className="group block h-full rounded-xl">
-              <div className="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/10 h-full flex flex-col">
-                <ProjectCover project={project} className="h-48" imgClassName="transition-transform duration-500 group-hover:scale-105" />
+              <TiltCard className="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 group-hover:border-primary/50 group-hover:shadow-lg group-hover:shadow-primary/10 h-full flex flex-col">
+                <ProjectCover project={project} className="h-48" panOnHover />
                 <div className="p-6 flex-1 flex flex-col">
                   <span className="text-xs font-semibold uppercase tracking-wider text-accent mb-2">{project.category}</span>
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-indigo-300 transition-colors">{project.title}</h3>
@@ -176,7 +182,7 @@ const Home: React.FC = () => {
                     ))}
                   </div>
                 </div>
-              </div>
+              </TiltCard>
             </Link>
           ))}
         </div>

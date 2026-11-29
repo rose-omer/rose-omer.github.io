@@ -90,6 +90,7 @@ export const portfolioData: ProfileData = {
       shortDescription: "Görme engelliler için sesli engel uyarısı ve Türkçe soru-cevap veren mobil asistan.",
       fullDescription: "Telefon kamerası önü izler; uygulama tehlikeyi sesle, titreşimle ve kısa Türkçe cümleyle bildirir. Algılama şimdilik sunucuda MiDaS derinlik ve YOLO ile çalışır. Uyarı motoru çarpışma süresi (TTC), nesne boyundan mesafe ve histerezis kullanır. Baston ya da rehber köpeğin yerini tutmaz; yardımcı bir araçtır.",
       technologies: ["Flutter", "FastAPI", "YOLO", "MiDaS", "Python"],
+      imageUrl: "/projects/goren-goz.png",
       githubUrl: "https://github.com/rose-omer/goren_goz_mobil.app",
       category: "Görüntü İşleme",
       features: [

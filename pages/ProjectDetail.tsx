@@ -1,12 +1,17 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { portfolioData } from '../data';
-import { ArrowLeft, Github, ExternalLink, CheckCircle2, Download } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Github, ExternalLink, CheckCircle2, Download } from 'lucide-react';
 import ProjectCover from '../components/ProjectCover';
+import ImageLightbox from '../components/ImageLightbox';
 
 const ProjectDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const project = portfolioData.projects.find(p => p.id === id);
+  const projects = portfolioData.projects;
+  const index = projects.findIndex(p => p.id === id);
+  const project = projects[index];
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
 
   if (!project) {
     return (
@@ -33,7 +38,13 @@ const ProjectDetail: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Left Column: Image & Links */}
         <div className="space-y-8">
-          <ProjectCover project={project} className="rounded-2xl border border-slate-700 shadow-2xl aspect-[16/10]" />
+          {project.imageUrl ? (
+            <ImageLightbox src={project.imageUrl} alt={`${project.title} ekran görüntüsü`}>
+              <ProjectCover project={project} className="rounded-2xl border border-slate-700 shadow-2xl aspect-[16/10]" />
+            </ImageLightbox>
+          ) : (
+            <ProjectCover project={project} className="rounded-2xl border border-slate-700 shadow-2xl aspect-[16/10]" />
+          )}
 
           
           <div className="flex gap-4">
@@ -114,6 +125,30 @@ const ProjectDetail: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Önceki / sonraki proje; liste başa döner. */}
+      <nav className="mt-16 pt-8 border-t border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Diğer projeler">
+        <Link
+          to={`/project/${prev.id}`}
+          className="group flex items-center gap-4 rounded-xl border border-slate-700 bg-slate-800/50 p-5 hover:border-primary/50 transition-colors"
+        >
+          <ArrowLeft className="text-slate-400 group-hover:text-accent motion-safe:group-hover:-translate-x-1 transition-transform shrink-0" size={20} aria-hidden="true" />
+          <span>
+            <span className="block text-xs uppercase tracking-wider text-slate-500">Önceki proje</span>
+            <span className="block text-white font-semibold group-hover:text-indigo-300 transition-colors">{prev.title}</span>
+          </span>
+        </Link>
+        <Link
+          to={`/project/${next.id}`}
+          className="group flex items-center justify-end gap-4 rounded-xl border border-slate-700 bg-slate-800/50 p-5 text-right hover:border-primary/50 transition-colors"
+        >
+          <span>
+            <span className="block text-xs uppercase tracking-wider text-slate-500">Sonraki proje</span>
+            <span className="block text-white font-semibold group-hover:text-indigo-300 transition-colors">{next.title}</span>
+          </span>
+          <ArrowRight className="text-slate-400 group-hover:text-accent motion-safe:group-hover:translate-x-1 transition-transform shrink-0" size={20} aria-hidden="true" />
+        </Link>
+      </nav>
     </div>
   );
 };
