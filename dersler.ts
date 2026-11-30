@@ -76,7 +76,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Ağaçlar ve topluluk yöntemleri",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Karar ağaçları: CART",
           "Bagging ve rastgele orman",
@@ -90,7 +90,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Değerlendirme, kalibrasyon ve veri sızıntısı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Sınıflandırma metrikleri ve uygun skor kuralları",
           "Veri sızıntısı ve doğru veri bölme",
@@ -103,7 +103,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "Çekirdek yöntemleri, Gauss süreçleri ve hiperparametre arama",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Çekirdek hilesi ve RKHS",
           "Destek vektör makineleri",
@@ -229,7 +229,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Görüntü oluşumu ve kamera modeli",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Delikli kamera, iç ve dış parametreler",
           "Lens bozulması modelleri",
@@ -241,7 +241,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Filtreleme, frekans ve verimli uygulama",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Konvolüsyon ve görüntü filtreleme",
           "Görüntü gradyanı, kenar ve köşe tespiti",
@@ -324,7 +324,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Evrişim katmanı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Evrişim işlemi: dolgu, adım, genişletme",
           "Alıcı alan, havuzlama ve derinlik ayrık evrişim",
@@ -735,7 +735,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Makale okuma ve takip",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-9/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Üç geçişli makale okuma",
           "Makale takip kaynakları",
