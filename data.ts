@@ -12,6 +12,7 @@ export const portfolioData: ProfileData = {
   linkedin: "https://linkedin.com/in/omerkose38",
   medium: "https://medium.com/@koseomer",
   cvUrl: "/cv/Omer-Faruk-Kose-CV.pdf",
+  formEndpoint: "",
   location: "Kayseri, Türkiye",
   skills: [
     // Araçlar ve Diller
