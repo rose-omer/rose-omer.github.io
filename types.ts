@@ -81,25 +81,22 @@ export interface MediumParca {
   url: string;
 }
 
-export interface Ders {
-  /** asama-N/lessons/ altındaki HTML dosya adı */
-  dosya: string;
-  ad: string;
-  /** Etkileşimli ders yazıldı ve yayında mı */
-  hazir: boolean;
-}
-
+/** Birim modüldür: her modül tek ders sayfası ve tek Medium yazısıdır. */
 export interface Modul {
+  no: number;
   ad: string;
-  dersler: Ders[];
+  /** Modül dersinin sayfası (asama-N/modul-M.html) */
+  sayfa: string;
+  /** Modül dersi yazıldı ve yayında mı */
+  hazir: boolean;
+  /** Modülde işlenen konular, sırayla */
+  bolumler: string[];
 }
 
 export interface Asama {
   no: number;
   ad: string;
   moduller: Modul[];
-  /** Tam derslerin kökü; dosya adı eklenir */
-  dersKoku: string;
-  /** Aşamanın kurs dizini (dersleri yazılmışsa) */
-  dizin?: string;
+  /** Aşamanın sitedeki sayfası */
+  dizin: string;
 }
