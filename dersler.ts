@@ -22,8 +22,8 @@ export const asama3: Modul[] = [
     ad: "Yapı taşları",
     dersler: [
       { dosya: "0001-noron-ve-dogrusal-katman.html", ad: "Nöron ve doğrusal katman", medium: [{ parca: 1, url: "https://medium.com/p/bdb21e304474" }, { parca: 2, url: "https://medium.com/p/94fd13cf9217" }] },
-      { dosya: "0002-aktivasyon-fonksiyonlari.html", ad: "Aktivasyon fonksiyonları", medium: [] },
-      { dosya: "0003-kayip-fonksiyonlari.html", ad: "Kayıp fonksiyonları ve olabilirlik", medium: [] },
+      { dosya: "0002-aktivasyon-fonksiyonlari.html", ad: "Aktivasyon fonksiyonları", medium: [{ parca: 1, url: "https://medium.com/p/eeef4b040aa7" }, { parca: 2, url: "https://medium.com/p/68592abf9741" }] },
+      { dosya: "0003-kayip-fonksiyonlari.html", ad: "Kayıp fonksiyonları ve olabilirlik", medium: [{ parca: 1, url: "https://medium.com/p/d53591667104" }] },
       { dosya: "0004-turev-zincir-kurali-hesap-grafi.html", ad: "Türev, zincir kuralı ve hesap grafı", medium: [] },
     ],
   },
