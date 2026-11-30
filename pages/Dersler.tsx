@@ -1,6 +1,8 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
-import { asama3, digerAsamalar, dersKoku, kurs } from '../dersler';
+import { ChevronDown, ExternalLink } from 'lucide-react';
+import { asamalar } from '../dersler';
+import { etkinAsama, kurs, medium } from '../dersler-elle';
+import { Asama } from '../types';
 
 const linkClass = 'text-indigo-300 hover:text-accent underline-offset-2 hover:underline transition-colors';
 
@@ -15,11 +17,135 @@ const External: React.FC<{ href: string; children: React.ReactNode; className?: 
   </a>
 );
 
-const toplam = asama3.reduce((n, m) => n + m.dersler.length, 0);
-const yayimlanan = asama3.reduce((n, m) => n + m.dersler.filter((d) => d.medium.length > 0).length, 0);
+/** Ders numarası: aşama.sıra (ör. 3.04, 5.12). Sıra aşama içinde 1'den başlar. */
+const dersNo = (asama: number, sira: number) => `${asama}.${String(sira).padStart(2, '0')}`;
 
-// Ders numarası sıradan çıkar: 3.01 … 3.30.
-let sira = 0;
+interface Sayim {
+  ders: number;
+  hazir: number;
+  yayimlanan: number;
+}
+
+const say = (a: Asama): Sayim => {
+  let sira = 0;
+  const s: Sayim = { ders: 0, hazir: 0, yayimlanan: 0 };
+  for (const m of a.moduller) {
+    for (const d of m.dersler) {
+      sira += 1;
+      s.ders += 1;
+      if (d.hazir) s.hazir += 1;
+      if ((medium[dersNo(a.no, sira)] ?? []).length > 0) s.yayimlanan += 1;
+    }
+  }
+  return s;
+};
+
+const sayimlar = new Map(asamalar.map((a) => [a.no, say(a)]));
+const genel = [...sayimlar.values()].reduce(
+  (t, s) => ({ ders: t.ders + s.ders, hazir: t.hazir + s.hazir, yayimlanan: t.yayimlanan + s.yayimlanan }),
+  { ders: 0, hazir: 0, yayimlanan: 0 },
+);
+const modulSayisi = asamalar.reduce((n, a) => n + a.moduller.length, 0);
+
+const Ilerleme: React.FC<{ etiket: string; deger: number; toplam: number }> = ({ etiket, deger, toplam }) => (
+  <div>
+    <p className="text-slate-300 text-sm mb-2">
+      {etiket}: {toplam} dersin {deger} tanesi
+    </p>
+    <div
+      role="progressbar"
+      aria-label={etiket}
+      aria-valuemin={0}
+      aria-valuemax={toplam}
+      aria-valuenow={deger}
+      className="h-2 rounded-full bg-slate-700 overflow-hidden"
+    >
+      <div className="h-full bg-primary" style={{ width: `${toplam ? (deger / toplam) * 100 : 0}%` }} />
+    </div>
+  </div>
+);
+
+const AsamaBolumu: React.FC<{ asama: Asama }> = ({ asama }) => {
+  const s = sayimlar.get(asama.no)!;
+  let sira = 0;
+  return (
+    <details open={asama.no === etkinAsama} className="group bg-slate-800 border border-slate-700 rounded-2xl">
+      <summary className="flex cursor-pointer list-none items-start gap-3 px-5 py-4 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+        <ChevronDown
+          size={20}
+          aria-hidden="true"
+          className="mt-1 shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+        />
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-semibold text-white">
+            <span className="font-mono text-sm text-slate-500 mr-2">Aşama {asama.no}</span>
+            {asama.ad}
+          </span>
+          <span className="block text-sm text-slate-400 mt-1">
+            {asama.moduller.length} modül · {s.ders} ders · {s.hazir} ders yazıldı · {s.yayimlanan} Medium yazısı
+          </span>
+        </span>
+      </summary>
+
+      <div className="px-5 pb-5">
+        {asama.dizin && (
+          <p className="mb-5 text-sm">
+            <External href={asama.dizin}>Aşama {asama.no} kurs dizini (etkileşimli dersler)</External>
+          </p>
+        )}
+        {asama.moduller.map((modul, i) => (
+          <section key={modul.ad} aria-labelledby={`a${asama.no}-m${i + 1}`} className="mb-6 last:mb-0">
+            <h3 id={`a${asama.no}-m${i + 1}`} className="text-base font-semibold text-accent mb-3">
+              Modül {i + 1} — {modul.ad}
+            </h3>
+            <ul className="border border-slate-700 rounded-xl divide-y divide-slate-700">
+              {modul.dersler.map((ders) => {
+                sira += 1;
+                const no = dersNo(asama.no, sira);
+                const parcalar = medium[no] ?? [];
+                return (
+                  <li key={ders.dosya} className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:gap-4">
+                    <div className="flex items-baseline gap-3 min-w-0 sm:flex-1">
+                      <span className="font-mono text-sm text-slate-500 shrink-0">{no}</span>
+                      <span className={ders.hazir ? 'text-white font-medium' : 'text-slate-300'}>{ders.ad}</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm pl-10 sm:pl-0">
+                      {ders.hazir ? (
+                        <>
+                          <External
+                            href={`${asama.dersKoku}${ders.dosya}`}
+                            label={`${no} ${ders.ad}: etkileşimli ders (yeni sekmede açılır)`}
+                          >
+                            Ders
+                          </External>
+                          {parcalar.length > 0 ? (
+                            parcalar.map((p) => (
+                              <External
+                                key={p.url}
+                                href={p.url}
+                                label={`${no} ${ders.ad}: Medium parça ${p.parca} (yeni sekmede açılır)`}
+                              >
+                                Parça {p.parca}
+                              </External>
+                            ))
+                          ) : (
+                            <span className="text-slate-500">Medium: yakında</span>
+                          )}
+                        </>
+                      ) : (
+                        <span className="text-slate-500">hazırlanıyor</span>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </details>
+  );
+};
 
 const Dersler: React.FC = () => (
   <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -29,7 +155,6 @@ const Dersler: React.FC = () => (
       <ul className="flex flex-wrap gap-3">
         {[
           { href: kurs.yolHaritasi, ad: 'Yol haritası' },
-          { href: kurs.asama3Dizin, ad: 'Aşama 3 kurs dizini' },
           { href: kurs.medium, ad: 'Medium profili' },
         ].map((l) => (
           <li key={l.href}>
@@ -46,77 +171,25 @@ const Dersler: React.FC = () => (
       </ul>
     </header>
 
-    <section aria-labelledby="ilerleme" className="mb-12 bg-slate-800 border border-slate-700 rounded-2xl p-6">
-      <h2 id="ilerleme" className="text-lg font-semibold text-white mb-3">İlerleme</h2>
-      <p className="text-slate-300 mb-3">
-        Aşama 3: {toplam} dersin {yayimlanan} tanesinin Medium yazısı yayımlandı.
+    <section aria-labelledby="ilerleme" className="mb-10 bg-slate-800 border border-slate-700 rounded-2xl p-6">
+      <h2 id="ilerleme" className="text-lg font-semibold text-white mb-1">İlerleme</h2>
+      <p className="text-slate-400 text-sm mb-4">
+        {asamalar.length} aşama, {modulSayisi} modül, {genel.ders} ders.
       </p>
-      <div
-        role="progressbar"
-        aria-label="Medium yazısı yayımlanan ders oranı"
-        aria-valuemin={0}
-        aria-valuemax={toplam}
-        aria-valuenow={yayimlanan}
-        className="h-2 rounded-full bg-slate-700 overflow-hidden"
-      >
-        <div className="h-full bg-primary" style={{ width: `${(yayimlanan / toplam) * 100}%` }} />
+      <div className="space-y-4">
+        <Ilerleme etiket="Etkileşimli ders yazıldı" deger={genel.hazir} toplam={genel.ders} />
+        <Ilerleme etiket="Medium yazısı yayımlandı" deger={genel.yayimlanan} toplam={genel.ders} />
       </div>
     </section>
 
-    <section aria-labelledby="asama3" className="mb-12">
-      <h2 id="asama3" className="text-2xl font-bold text-white mb-1">Aşama 3 — Derin öğrenme çekirdeği</h2>
-      <p className="text-slate-400 mb-8">{asama3.length} modül altında {toplam} ders.</p>
-
-      {asama3.map((modul, i) => (
-        <section key={modul.ad} aria-labelledby={`modul-${i + 1}`} className="mb-8">
-          <h3 id={`modul-${i + 1}`} className="text-lg font-semibold text-accent mb-3">
-            Modül {i + 1} — {modul.ad}
-          </h3>
-          <ul className="bg-slate-800 border border-slate-700 rounded-2xl divide-y divide-slate-700">
-            {modul.dersler.map((ders) => {
-              sira += 1;
-              const no = `3.${String(sira).padStart(2, '0')}`;
-              return (
-                <li key={ders.dosya} className="flex flex-col gap-2 px-5 py-4 sm:flex-row sm:items-center sm:gap-4">
-                  <div className="flex items-baseline gap-3 min-w-0 sm:flex-1">
-                    <span className="font-mono text-sm text-slate-500 shrink-0">{no}</span>
-                    <span className="text-white font-medium">{ders.ad}</span>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm pl-10 sm:pl-0">
-                    <External href={`${dersKoku}${ders.dosya}`} label={`${no} ${ders.ad}: etkileşimli ders (yeni sekmede açılır)`}>
-                      Ders
-                    </External>
-                    {ders.medium.length > 0 ? (
-                      ders.medium.map((p) => (
-                        <External key={p.url} href={p.url} label={`${no} ${ders.ad}: Medium parça ${p.parca} (yeni sekmede açılır)`}>
-                          Parça {p.parca}
-                        </External>
-                      ))
-                    ) : (
-                      <span className="text-slate-500">yakında</span>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
-    </section>
-
-    <section aria-labelledby="diger">
-      <h2 id="diger" className="text-2xl font-bold text-white mb-4">Öbür aşamalar</h2>
-      <ul className="bg-slate-800 border border-slate-700 rounded-2xl divide-y divide-slate-700">
-        {digerAsamalar.map((a) => (
-          <li key={a.no} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-slate-200">
-              <span className="font-mono text-sm text-slate-500 mr-3">Aşama {a.no}</span>
-              {a.ad}
-            </span>
-            <span className="text-sm text-slate-500">hazırlanıyor</span>
-          </li>
+    <section aria-labelledby="asamalar">
+      <h2 id="asamalar" className="text-2xl font-bold text-white mb-2">Aşamalar</h2>
+      <p className="text-slate-400 text-sm mb-6">Her aşamayı açmak için başlığına tıkla. Sıra önerilen çalışma sırasıdır.</p>
+      <div className="space-y-4">
+        {asamalar.map((a) => (
+          <AsamaBolumu key={a.no} asama={a} />
         ))}
-      </ul>
+      </div>
     </section>
   </div>
 );
