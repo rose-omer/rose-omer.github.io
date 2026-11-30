@@ -90,7 +90,9 @@ const AsamaBolumu: React.FC<{ asama: Asama }> = ({ asama }) => {
       <div className="px-5 pb-5">
         {asama.dizin && (
           <p className="mb-5 text-sm">
-            <External href={asama.dizin}>Aşama {asama.no} kurs dizini (etkileşimli dersler)</External>
+            <External href={asama.dizin}>
+              Aşama {asama.no} sayfası: {s.hazir > 0 ? 'etkileşimli dersler' : 'ders listesi ve her dersin kapsamı'}
+            </External>
           </p>
         )}
         {asama.moduller.map((modul, i) => (
@@ -154,6 +156,7 @@ const Dersler: React.FC = () => (
       <p className="text-slate-400 max-w-2xl mb-6">{kurs.tanim}</p>
       <ul className="flex flex-wrap gap-3">
         {[
+          { href: kurs.site, ad: 'Kurs sitesi' },
           { href: kurs.yolHaritasi, ad: 'Yol haritası' },
           { href: kurs.medium, ad: 'Medium profili' },
         ].map((l) => (

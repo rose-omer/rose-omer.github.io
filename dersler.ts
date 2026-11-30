@@ -99,6 +99,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-1/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-1/lessons/"
   },
   {
@@ -256,6 +257,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/lessons/"
   },
   {
@@ -646,6 +648,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/lessons/"
   },
   {
@@ -903,6 +906,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/lessons/"
   },
   {
@@ -1095,6 +1099,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/lessons/"
   },
   {
@@ -1312,6 +1317,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/lessons/"
   },
   {
@@ -1504,6 +1510,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/lessons/"
   },
   {
@@ -1611,6 +1618,7 @@ export const asamalar: Asama[] = [
         ]
       }
     ],
+    "dizin": "https://rose-omer.github.io/ml-yol-haritasi/asama-9/index.html",
     "dersKoku": "https://rose-omer.github.io/ml-yol-haritasi/asama-9/lessons/"
   }
 ];

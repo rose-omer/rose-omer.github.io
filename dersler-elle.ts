@@ -4,6 +4,7 @@ import { MediumParca } from "./types";
 export const kurs = {
   ad: "Derin Öğrenme Türkçe",
   tanim: "Makine öğrenmesi, yapay zekâ ve görüntü işleme için ileri düzey, Türkçe, baştan anlatan ders dizisi.",
+  site: "https://rose-omer.github.io/ml-yol-haritasi/",
   yolHaritasi: "https://github.com/rose-omer/ml-yol-haritasi",
   medium: "https://medium.com/@omersofware",
 };
