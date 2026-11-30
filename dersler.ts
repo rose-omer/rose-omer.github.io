@@ -36,7 +36,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Konveks optimizasyon ve SGD kuramı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-1/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Konveks optimizasyon, dualite ve KKT",
           "Gradyan inişi ve SGD dinamiği",
@@ -47,7 +47,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "İstatistiksel öğrenme kuramı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-1/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "PAC öğrenme ve VC boyutu",
           "Rademacher karmaşıklığı ve interpolasyon",
@@ -65,7 +65,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Doğrusal modeller ve düzenlileştirme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Doğrusal regresyonun istatistiksel modeli",
           "Ridge, lasso ve elastic net",
