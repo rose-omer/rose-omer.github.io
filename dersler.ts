@@ -12,7 +12,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Lineer cebir: türev, ayrışım ve sayısal hesap",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-1/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Matris türevi ve diferansiyel yöntem",
           "Özayrışım, SVD ve düşük rütbe yaklaşımı",
