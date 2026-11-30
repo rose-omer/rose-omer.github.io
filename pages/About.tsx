@@ -6,6 +6,21 @@ import { useInView } from '../hooks/useInView';
 import { motionAllowed } from '../utils/motion';
 import { Skill } from '../types';
 
+// Şirket logosu; dosya yoksa baş harfler. Ad yanında yazılı olduğu için görsel süs sayılır.
+const CompanyLogo: React.FC<{ company: string; logo?: string }> = ({ company, logo }) => {
+  const box = 'h-12 w-12 shrink-0 rounded-xl border border-slate-700 overflow-hidden';
+  if (logo) {
+    return <img src={logo} alt="" aria-hidden="true" className={`${box} object-cover bg-slate-900`} loading="lazy" />;
+  }
+  const words = company.split(' ');
+  const initials = (words.length > 1 ? words[0][0] + words[1][0] : company.slice(0, 2)).toLocaleUpperCase('tr');
+  return (
+    <div className={`${box} flex items-center justify-center bg-slate-800 text-sm font-bold text-slate-300`} aria-hidden="true">
+      {initials}
+    </div>
+  );
+};
+
 // Çubuk ekrana girince 0'dan seviyesine dolar.
 const SkillBar: React.FC<{ skill: Skill }> = ({ skill }) => {
   const [ref, inView] = useInView<HTMLDivElement>(0.3, motionAllowed());
@@ -96,10 +111,15 @@ const About: React.FC = () => {
           {portfolioData.experience.map((exp) => (
             <Reveal key={exp.id} className="relative pl-8">
               <div className="absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-primary border-2 border-slate-900" aria-hidden="true"></div>
-              <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                <span className="text-primary font-medium">{exp.company}</span>
-                <span className="text-sm text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded">{exp.period}</span>
+              <div className="flex items-start gap-4 mb-2">
+                <CompanyLogo company={exp.company} logo={exp.logo} />
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-xl font-bold text-white">{exp.role}</h3>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <span className="text-primary font-medium">{exp.company}</span>
+                    <span className="text-sm text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded self-start sm:self-auto">{exp.period}</span>
+                  </div>
+                </div>
               </div>
               <p className="text-slate-400 whitespace-pre-line">{exp.description}</p>
             </Reveal>

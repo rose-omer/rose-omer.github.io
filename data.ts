@@ -49,6 +49,7 @@ export const portfolioData: ProfileData = {
       id: "exp-iyex",
       role: "Yapay Zekâ ve Görüntü İşleme Mühendisi",
       company: "İyex Teknoloji",
+      logo: "/logos/iyex.png",
       period: "Haziran 2026 — Günümüz · Ankara (Şubat – Haziran 2026 stajyer)",
       description: "IyexVMS: güvenlik kameralarını yapay zekâ ile izleyen, kapalı ağda çalışan video yönetim sistemi (3 sahada aktif). YOLO modellerini kameralara bağladım; hangi modelin hangi bölgede ve saatte çalışacağını seçen kural motorunu yazdım. Her kamera ayrı süreçte çalışır; çöken süreç kendiliğinden yeniden başlar.\nLastiksayar: günde ~1.200 lastiğin yanağındaki marka, ebat ve DOT bilgisini okuyup etiketleyen sistem. Birden çok OCR motorunu birleştirerek %94–96 okuma doğruluğuna ulaştım; yazı bulma modelini TensorRT ile hızlandırarak okuma süresini yaklaşık 2,2 kat kısalttım. Siemens S7 PLC, etiket yazıcısı ve QR okuyucu sürücülerini yazdım."
     },
@@ -56,6 +57,7 @@ export const portfolioData: ProfileData = {
       id: "exp-seasoftw",
       role: "Yazılım Programcısı",
       company: "SeaSoftw",
+      logo: "/logos/seasoftw.png",
       period: "Eylül — Ekim 2025 · Proje bazlı",
       description: "arikogluyapi.com arayüzünü tasarladım; hosting ve canlıya alımı CI/CD ile yönettim, teknik SEO ile organik trafiği artırdım."
     },
@@ -63,6 +65,7 @@ export const portfolioData: ProfileData = {
       id: "exp-emar",
       role: "Stajyer Yazılım Geliştirici",
       company: "Emar Proje Yazılım Danışmanlık",
+      logo: "/logos/emar.png",
       period: "Haziran — Ağustos 2025 · Kayseri",
       description: "SQL sorguları ve veri yönetimi üzerinde çalıştım; şirket içi süreçler için CRM yönetim paneli geliştirdim. Yapay zekâ destekli kurumsal uygulamalarla operasyonel verimliliği artırdım."
     },
@@ -70,6 +73,7 @@ export const portfolioData: ProfileData = {
       id: "exp-gini",
       role: "Arama Kalitesi Geliştirme Uzmanı",
       company: "Gini Talent",
+      logo: "/logos/gini.png",
       period: "Ekim 2022 — Eylül 2024 · Yarı zamanlı",
       description: "Arama motoru algoritmalarının doğruluğunu artırmak için veri analizi ve içerik değerlendirme süreçlerini yönettim."
     }
