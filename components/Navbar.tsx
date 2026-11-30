@@ -8,6 +8,7 @@ const navLinks = [
   { name: 'Ana Sayfa', path: '/' },
   { name: 'Hakkımda', path: '/about' },
   { name: 'Projeler', path: '/projects' },
+  { name: 'Dersler', path: '/dersler' },
   { name: 'İletişim', path: '/contact' },
 ];
 
