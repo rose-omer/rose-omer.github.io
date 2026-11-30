@@ -82,11 +82,11 @@ export interface MediumParca {
 }
 
 export interface Ders {
-  /** lessons/ altındaki HTML dosya adı */
+  /** asama-N/lessons/ altındaki HTML dosya adı */
   dosya: string;
   ad: string;
-  /** Yayımlanmış Medium parçaları; boşsa "yakında" görünür. */
-  medium: MediumParca[];
+  /** Etkileşimli ders yazıldı ve yayında mı */
+  hazir: boolean;
 }
 
 export interface Modul {
@@ -97,4 +97,9 @@ export interface Modul {
 export interface Asama {
   no: number;
   ad: string;
+  moduller: Modul[];
+  /** Tam derslerin kökü; dosya adı eklenir */
+  dersKoku: string;
+  /** Aşamanın kurs dizini (dersleri yazılmışsa) */
+  dizin?: string;
 }
