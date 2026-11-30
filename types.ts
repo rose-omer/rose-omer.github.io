@@ -22,6 +22,8 @@ export interface Experience {
   id: string;
   role: string;
   company: string;
+  /** Kare logo yolu (public altında). Yoksa baş harfler gösterilir. */
+  logo?: string;
   period: string;
   description: string;
 }
