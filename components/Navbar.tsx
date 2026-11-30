@@ -70,7 +70,7 @@ const Navbar: React.FC = () => {
                   key={link.path}
                   to={link.path}
                   aria-current={isActive(link.path) ? 'page' : undefined}
-                  className={`relative px-3 py-2 text-sm rounded-md font-medium transition-colors ${
+                  className={`relative px-3 py-2 text-sm whitespace-nowrap rounded-md font-medium transition-colors ${
                     isActive(link.path) ? 'text-white' : 'text-slate-300 hover:bg-slate-700 hover:text-white'
                   }`}
                 >
@@ -82,19 +82,20 @@ const Navbar: React.FC = () => {
               href={portfolioData.github}
               target="_blank"
               rel="noreferrer"
-              className="ml-2 flex items-center gap-1.5 text-slate-300 hover:bg-slate-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              className="ml-2 flex items-center gap-1.5 whitespace-nowrap text-slate-300 hover:bg-slate-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
             >
               <Github size={16} aria-hidden="true" />
-              GitHub
+              {/* Tablet genişliğinde yalnız simge görünür; ad ekran okuyucuya kalır. */}
+              <span className="sr-only lg:not-sr-only">GitHub</span>
             </a>
             {portfolioData.cvUrl && (
               <a
                 href={portfolioData.cvUrl}
                 download
-                className="flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+                className="flex items-center gap-1.5 whitespace-nowrap bg-slate-700 hover:bg-slate-600 text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
               >
                 <Download size={16} aria-hidden="true" />
-                CV İndir
+                <span className="sr-only lg:not-sr-only">CV İndir</span>
               </a>
             )}
           </div>
