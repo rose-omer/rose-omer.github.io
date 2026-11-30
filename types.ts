@@ -65,6 +65,8 @@ export interface ProfileData {
   linkedin: string;
   medium?: string;
   cvUrl?: string;
+  /** Formspree form adresi (https://formspree.io/f/...). Yoksa form e-posta uygulamasını açar. */
+  formEndpoint?: string;
   location: string;
   projects: Project[];
   skills: Skill[];
