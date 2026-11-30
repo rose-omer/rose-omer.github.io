@@ -25,7 +25,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Olasılık, çıkarım ve bilgi kuramı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-1/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Bilgi kuramı: entropi, KL ve karşılıklı bilgi",
           "En büyük olabilirlik ve MAP",
