@@ -75,3 +75,26 @@ export interface ProfileData {
   certificates: Certificate[];
   references: Reference[];
 }
+
+export interface MediumParca {
+  parca: number;
+  url: string;
+}
+
+export interface Ders {
+  /** lessons/ altındaki HTML dosya adı */
+  dosya: string;
+  ad: string;
+  /** Yayımlanmış Medium parçaları; boşsa "yakında" görünür. */
+  medium: MediumParca[];
+}
+
+export interface Modul {
+  ad: string;
+  dersler: Ders[];
+}
+
+export interface Asama {
+  no: number;
+  ad: string;
+}

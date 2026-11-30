@@ -7,6 +7,7 @@ import About from './pages/About';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Contact from './pages/Contact';
+import Dersler from './pages/Dersler';
 import CursorTrail from './components/CursorTrail';
 import NotFound from './pages/NotFound';
 
@@ -58,7 +59,8 @@ function App() {
               <Route path="/about" element={<About />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/project/:id" element={<ProjectDetail />} />
-              <Route path="/contact" element={<Contact />} />
+              <Route path="/dersler" element={<Dersler />} />
+              <Route path="/contact"element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </PageTransition>
