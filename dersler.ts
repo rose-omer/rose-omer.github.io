@@ -115,7 +115,7 @@ export const asamalar: Asama[] = [
         "no": 5,
         "ad": "Olasılıksal grafik modeller, kümeleme ve gömme görselleştirme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/modul-5.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Bayes ağları ve koşullu bağımsızlık",
           "Değişken eliminasyonu ve inanç yayılımı",
@@ -127,7 +127,7 @@ export const asamalar: Asama[] = [
         "no": 6,
         "ad": "Tabular derin öğrenme karşılaştırması ve nedensellik",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-2/modul-6.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Tabular veride ağaçlar ve derin ağlar",
           "Nedensel çıkarıma giriş"
@@ -253,7 +253,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Klasik öznitelikler, homografi ve kalibrasyon",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "SIFT: ölçek uzayı ve tanımlayıcı",
           "ORB ve ikili tanımlayıcılar",
@@ -266,7 +266,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "İki görüntü geometrisi ve stereo",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Epipolar geometri ve temel matris",
           "Sekiz nokta algoritması",
@@ -281,7 +281,7 @@ export const asamalar: Asama[] = [
         "no": 5,
         "ad": "Hareket ve çok görüntülü yeniden yapılandırma",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-5.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Klasik optik akış: Lucas-Kanade ve Horn-Schunck",
           "Demet ayarı ve seyrek çözüm",
@@ -294,7 +294,7 @@ export const asamalar: Asama[] = [
         "no": 6,
         "ad": "Öğrenilmiş öznitelikler ve eşleme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-6.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "SuperPoint: öz-denetimli öznitelik noktası",
           "Öğrenilmiş eşleme: SuperGlue ve LightGlue",
@@ -335,7 +335,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "CNN mimarileri",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "LeNet, AlexNet ve VGG",
           "ResNet ailesi: ResNet, ResNet-D, ResNeXt",
@@ -347,7 +347,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Görü transformer'ları ve yorumlama",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Öz-dikkat ve Vision Transformer",
           "Swin: pencereli hiyerarşik transformer",
@@ -444,7 +444,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Gizil değişkenli modeller, GAN ve normalizing flow",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Üretken modelleri değerlendirme ölçütleri",
           "VAE: ELBO türetmesi",
@@ -537,7 +537,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "Dil modelleme ve tokenizasyon",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Dil modelleme ve n-gram modelleri",
           "BPE tokenizasyonu sıfırdan"
@@ -547,7 +547,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Dikkat ve konum kodlama",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Gömme ve ölçekli nokta çarpımı dikkat",
           "Çok başlı dikkat ve maskeleme",
@@ -649,7 +649,7 @@ export const asamalar: Asama[] = [
         "no": 1,
         "ad": "GPU, CUDA ve profil çıkarma",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/modul-1.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "GPU mimarisi ve roofline modeli",
           "CUDA iş parçacığı hiyerarşisi",
@@ -747,7 +747,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Araştırma yönü, yeniden üretme ve deney tasarımı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-9/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Araştırma yönü ve araştırma günlüğü",
           "Makale yeniden üretme",
@@ -760,7 +760,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Açık kaynak ve Kaggle",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-9/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Açık kaynağa katkı",
           "Kaggle ve çözüm arşivleri"
@@ -770,7 +770,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "Teknik yazarlık ve yayın",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-9/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Teknik yazı ve Distill tarzı anlatım",
           "Şekil üretimi: matplotlib ve excalidraw",
