@@ -457,7 +457,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Difüzyon: DDPM",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Difüzyonun ileri süreci ve gürültü takvimi",
           "Difüzyonun ters süreci ve sonsal",
