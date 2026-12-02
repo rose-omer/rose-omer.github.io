@@ -305,7 +305,7 @@ export const asamalar: Asama[] = [
         "no": 7,
         "ad": "Öğrenilmiş akış ve kalibrasyonsuz 3B",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-4/modul-7.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "RAFT: öğrenilmiş optik akış",
           "DUSt3R: kalibrasyonsuz nokta haritası",
@@ -358,7 +358,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "Öz-denetimli öğrenme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Kontrastif öğrenme: SimCLR ve MoCo",
           "Maskeli otokodlayıcı: MAE",
@@ -559,7 +559,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Transformer ve sıfırdan GPT",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Transformer bloğunun tamamı",
           "Sıfırdan GPT: model ve eğitim"
@@ -609,7 +609,7 @@ export const asamalar: Asama[] = [
         "no": 7,
         "ad": "RAG ve ajanlar",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-7.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "RAG: geri getirme ve üretim",
           "Ajanlar ve araç kullanımı",
@@ -620,7 +620,7 @@ export const asamalar: Asama[] = [
         "no": 8,
         "ad": "Görü-dil modelleri",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-8.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "CLIP ve SigLIP kayıpları",
           "BLIP-2: Q-Former ile görüntüyü dil modeline bağlamak",
@@ -662,7 +662,7 @@ export const asamalar: Asama[] = [
         "no": 2,
         "ad": "Model sıkıştırma",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/modul-2.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Nicemleme: ölçek ve sıfır noktası",
           "Eğitim sonrası nicemleme ve kalibrasyon",
