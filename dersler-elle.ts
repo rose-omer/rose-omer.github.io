@@ -14,4 +14,10 @@ export const etkinAsama = 3;
  * Yayımlanmış Medium yazıları. Her modül tek yazıdır; anahtar modül numarasıdır ("aşama.modül", ör. "3.2").
  * Yeni yazı çıkınca tek satır ekle: "3.2": "https://medium.com/p/...",
  */
-export const medium: Record<string, string> = {};
+export const medium: Record<string, string> = {
+  "3.1": "https://medium.com/p/4f69d8aab8e8",
+  "3.2": "https://medium.com/p/1f116f01c7df",
+  "3.3": "https://medium.com/p/03bce7d416da",
+  "3.4": "https://medium.com/p/4fdb98684003",
+  "3.5": "https://medium.com/p/bb9e99aeb4b9",
+};
