@@ -369,7 +369,7 @@ export const asamalar: Asama[] = [
         "no": 5,
         "ad": "Nesne tespiti",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-5.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Tespit değerlendirmesi: IoU, NMS, mAP",
           "İki aşamalı tespit: Faster R-CNN",
@@ -385,7 +385,7 @@ export const asamalar: Asama[] = [
         "no": 6,
         "ad": "Açık sözlüklü tanıma",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-6.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "CLIP ve SigLIP: metin-görüntü hizalama",
           "Açık sözlüklü tespit: Grounding DINO, OWLv2, YOLO-World"
@@ -395,7 +395,7 @@ export const asamalar: Asama[] = [
         "no": 7,
         "ad": "Bölütleme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-7.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Anlamsal bölütleme: FCN, U-Net, DeepLab",
           "Örnek ve panoptik bölütleme: Mask R-CNN ve PQ",
@@ -407,7 +407,7 @@ export const asamalar: Asama[] = [
         "no": 8,
         "ad": "Çoklu nesne takibi, metrik öğrenme ve ReID",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-8.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Kalman filtresinin türetilmesi",
           "SORT ve takip metrikleri: MOTA, IDF1, HOTA",
@@ -422,7 +422,7 @@ export const asamalar: Asama[] = [
         "no": 9,
         "ad": "Video, poz, OCR, derinlik, veri ve anomali",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-5/modul-9.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Video anlama: VideoMAE ve V-JEPA 2",
           "Poz tahmini: ViTPose ve RTMPose",
@@ -469,7 +469,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "Skor, SDE, hızlı örnekleme ve yönlendirme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Skor eşleme ve Langevin dinamiği",
           "SDE bakışı ve olasılık akışı ODE'si",
@@ -483,7 +483,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "Flow matching ve rectified flow",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Flow matching türetmesi",
           "Rectified flow ve düz yollar",
@@ -494,7 +494,7 @@ export const asamalar: Asama[] = [
         "no": 5,
         "ad": "Latent difüzyon ve difüzyon transformer",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-5.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Latent difüzyon ve otokodlayıcı sıkıştırması",
           "Difüzyon transformer: yama tokenları ve koşullandırma",
@@ -505,7 +505,7 @@ export const asamalar: Asama[] = [
         "no": 6,
         "ad": "Az adımlı üretim, kontrol ve video",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-6.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Difüzyon damıtma: ilerlemeli, DMD ve ADD",
           "Tutarlılık modelleri ve tek adımlı üretim",
@@ -518,7 +518,7 @@ export const asamalar: Asama[] = [
         "no": 7,
         "ad": "3B görü: NeRF, Gaussian Splatting ve ileri beslemeli yeniden kurma",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-6/modul-7.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "NeRF: hacimsel görüntüleme türetmesi",
           "3D Gaussian Splatting",
@@ -569,7 +569,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "Ön eğitim",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Ön eğitim verisi ve veri hattı",
           "Ölçekleme yasaları ve hesap bütçesi",
@@ -580,7 +580,7 @@ export const asamalar: Asama[] = [
         "no": 5,
         "ad": "Çıkarım",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-5.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Kod çözme ve örnekleme stratejileri",
           "KV önbellek, MQA ve GQA",
@@ -594,7 +594,7 @@ export const asamalar: Asama[] = [
         "no": 6,
         "ad": "İnce ayar, hizalama ve değerlendirme",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-6.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Denetimli ince ayar (SFT)",
           "LoRA: düşük ranklı adaptörün türetmesi",
@@ -633,7 +633,7 @@ export const asamalar: Asama[] = [
         "no": 9,
         "ad": "Mekanistik yorumlanabilirlik",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-7/modul-9.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Mekanistik yorumlanabilirliğe giriş"
         ]
@@ -676,7 +676,7 @@ export const asamalar: Asama[] = [
         "no": 3,
         "ad": "ONNX, TensorRT ve OpenVINO",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/modul-3.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "ONNX dışa aktarma ve hesap grafı",
           "ONNX Runtime ve yürütme sağlayıcıları",
@@ -692,7 +692,7 @@ export const asamalar: Asama[] = [
         "no": 4,
         "ad": "Toplu çıkarım ve model sunumu",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/modul-4.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "Toplu çıkarım ve dinamik batch",
           "Triton Inference Server ile model sunumu",
@@ -703,7 +703,7 @@ export const asamalar: Asama[] = [
         "no": 5,
         "ad": "Video hattı ve kenar cihazlar",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/modul-5.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "RTSP, FFmpeg ve donanım kod çözme",
           "GStreamer ile video hattı",
@@ -716,7 +716,7 @@ export const asamalar: Asama[] = [
         "no": 6,
         "ad": "MLOps, izleme ve ML sistem tasarımı",
         "sayfa": "https://rose-omer.github.io/ml-yol-haritasi/asama-8/modul-6.html",
-        "hazir": false,
+        "hazir": true,
         "bolumler": [
           "DVC ile veri sürümleme ve yeniden üretilebilir hat",
           "MLflow model kaydı ve CI kalite kapısı",
