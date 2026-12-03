@@ -20,4 +20,9 @@ export const medium: Record<string, string> = {
   "3.3": "https://medium.com/p/03bce7d416da",
   "3.4": "https://medium.com/p/4fdb98684003",
   "3.5": "https://medium.com/p/bb9e99aeb4b9",
+  "3.6": "https://medium.com/p/da250e913dee",
+  "4.1": "https://medium.com/p/3ada6262151d",
+  "4.2": "https://medium.com/p/bce44196af2c",
+  "4.3": "https://medium.com/p/4ff6d2e3ee57",
+  "4.4": "https://medium.com/p/3e581e3d9f4a",
 };
