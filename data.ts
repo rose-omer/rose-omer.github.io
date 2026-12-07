@@ -10,7 +10,7 @@ export const portfolioData: ProfileData = {
   phone: "+90 (507) 496 24 01",
   github: "https://github.com/rose-omer",
   linkedin: "https://linkedin.com/in/omerkose38",
-  medium: "https://medium.com/@koseomer",
+  medium: "https://medium.com/@omersofware",
   cvUrl: "/cv/Omer-Faruk-Kose-CV.pdf",
   formEndpoint: "",
   location: "Kayseri, Türkiye",
