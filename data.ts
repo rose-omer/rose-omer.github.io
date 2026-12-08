@@ -156,6 +156,23 @@ export const portfolioData: ProfileData = {
       ]
     },
     {
+      id: "kendin-yap",
+      title: "Kendin Yap",
+      shortDescription: "ESP32 ve Arduino projesini fikirden çalışan devreye kuran site; yapay zekâya anlat, tarayıcıda simüle et.",
+      fullDescription: "Fikrini yazarsın; yapay zekâ (Claude, Gemini ya da GPT) parçaları seçer, kabloları gerçek pin adlarıyla bağlar, kodu ve test listesini yazar. Site sonucu kısa devre, yanlış gerilim ve bilinmeyen pin için denetler, sorun varsa düzelttirir. Kod tarayıcıda çalışır: Uno için avr8js, ESP32 için WebAssembly'ye derlenmiş Arduino API taklidi. 57 hazır proje ve etkileşimli bağlantı şeması içerir.",
+      technologies: ["React", "Vite", "avr8js", "WebAssembly", "Claude API"],
+      imageUrl: "/projects/kendin-yap.png",
+      githubUrl: "https://github.com/rose-omer/kendin-yap",
+      liveUrl: "https://rose-omer.github.io/kendin-yap/",
+      category: "Web",
+      features: [
+        "Anlatımdan proje: parça, kablo, kod, montaj ve test",
+        "ESP32 (Wi-Fi, MQTT, BLE) ve Uno simülasyonu tarayıcıda",
+        "Bağlantı denetimi: kısa devre, 5 V → 3,3 V, yalnız giriş pini",
+        "57 hazır proje, gerçek görünüşlü etkileşimli şema"
+      ]
+    },
+    {
       id: "skin-lesion",
       title: "Dermoskopi Lezyon Sınıflandırma",
       shortDescription: "Dermoskopi görüntüsünden kalibre malign olasılığı ve Grad-CAM açıklaması veren hat.",

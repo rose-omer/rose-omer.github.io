@@ -117,8 +117,9 @@ const Projects: React.FC = () => {
                     </a>
                   )}
                   {project.liveUrl && (
-                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-white transition-colors" aria-label={`${project.title} canlı demo`}>
-                      <ExternalLink size={20} aria-hidden="true" />
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-emerald-300 hover:text-white transition-colors" aria-label={`${project.title} canlı demo`}>
+                      <ExternalLink size={18} aria-hidden="true" />
+                      Canlı demo
                     </a>
                   )}
                   {project.downloadUrl && (
