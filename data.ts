@@ -232,7 +232,7 @@ export const portfolioData: ProfileData = {
       technologies: ["Next.js", "TypeScript", "Prisma", "Gemini"],
       imageUrl: "/projects/tahmin-oyunu.png",
       githubUrl: "https://github.com/rose-omer/Akilli-Tahmin-Oyunu",
-      liveUrl: "https://akilli-tahmin-oyunu.onrender.com/",
+      liveUrl: "https://rose-omer.github.io/Akilli-Tahmin-Oyunu/",
       category: "Web",
       features: [
         "Bayes güncellemesi ve bilgi kazancıyla soru seçimi",
