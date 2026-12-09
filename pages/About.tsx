@@ -178,6 +178,7 @@ const About: React.FC = () => {
           </div>
           <h2 className="text-2xl font-bold text-white">Referanslar</h2>
         </div>
+        <p className="-mt-3 mb-6 text-sm text-slate-400">Telefon numaraları istenirse verilir.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {portfolioData.references.map((ref, i) => (
             <Reveal key={ref.id} delayMs={(i % 2) * 100} className="bg-slate-800/30 p-6 rounded-xl border border-slate-700">
