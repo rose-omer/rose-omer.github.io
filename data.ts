@@ -193,6 +193,22 @@ export const portfolioData: ProfileData = {
       ]
     },
     {
+      id: "histopatoloji",
+      title: "Meme Kanseri Histopatoloji",
+      shortDescription: "MiDeSeC'te mitoz tespiti ve NuSeC'te çekirdek segmentasyonu; sızıntısız, test bir kez ölçülür.",
+      fullDescription: "Ankara Üniversitesi MiDeSeC ve NuSeC veri setlerinde iki hat: YOLO11 ile mitoz tespiti, U-Net ve watershed ile çekirdek segmentasyonu. Kaggle sınav defterlerimdeki veri sızıntısını, sayıma dayalı ölçümü ve elle yazılmış tabloları düzelttim. Test kümesi yalnız bir kez ölçülür; bütün tablolar koddan üretilir. Eğitim ve araştırma çalışmasıdır.",
+      technologies: ["PyTorch", "YOLO11", "U-Net", "scikit-image", "Python"],
+      imageUrl: "/projects/histopatoloji.png",
+      githubUrl: "https://github.com/rose-omer/Meme-Kanseri-Histopatoloji",
+      category: "Görüntü İşleme",
+      features: [
+        "Mitoz: merkez mesafeli birebir eşleşmeyle test F1 0,53–0,62",
+        "Çekirdek: gerçek örnek maskesiyle AJI 0,638, PQ 0,644",
+        "Boya normalizasyonu ve bulanık mantık için ablation, 3 tohum",
+        "Eşik ve parametreler val'de seçilir; test ikinci kez koşmaz"
+      ]
+    },
+    {
       id: "stajyer-asistani",
       title: "Stajyer Asistanı",
       shortDescription: "Şirketleri bulan, kaynak göstererek analiz eden ve onaylı başvuru maili yazan asistan.",
