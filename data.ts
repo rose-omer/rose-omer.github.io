@@ -113,6 +113,7 @@ export const portfolioData: ProfileData = {
       technologies: ["Python", "FastAPI", "Scikit-learn", "NLP"],
       imageUrl: "/projects/spam-mail.png",
       githubUrl: "https://github.com/rose-omer/Spam-Mail-Detection",
+      liveUrl: "https://spammaild.onrender.com/",
       category: "Makine Öğrenmesi",
       features: [
         "Dört ayrı analiz, tek risk skoru",
@@ -129,6 +130,7 @@ export const portfolioData: ProfileData = {
       technologies: ["Python", "OpenCV", "Streamlit", "Gemini"],
       imageUrl: "/projects/sketch-to-code.jpg",
       githubUrl: "https://github.com/rose-omer/Sketch-to-Code-AI",
+      liveUrl: "https://sketch-to-code-ai.onrender.com/",
       category: "Görüntü İşleme",
       features: [
         "Perspektif ve gölge düzeltme",
@@ -196,6 +198,7 @@ export const portfolioData: ProfileData = {
       technologies: ["React", "Supabase", "Gemini", "Gmail API"],
       imageUrl: "/projects/stajyer-asistani.png",
       githubUrl: "https://github.com/rose-omer/stajyer-asistani",
+      liveUrl: "https://rose-omer.github.io/stajyer-asistani/",
       category: "Web",
       features: [
         "PDF özgeçmişten profil önerisi",
@@ -212,6 +215,7 @@ export const portfolioData: ProfileData = {
       technologies: ["Laravel", "Filament", "PHP", "Livewire"],
       imageUrl: "/projects/musteri-paneli.png",
       githubUrl: "https://github.com/rose-omer/MusteriYonetimPaneli",
+      liveUrl: "https://musteri-yonetim-paneli.onrender.com/",
       category: "Web",
       features: [
         "İl haritasıyla süzülen müşteri listesi",
@@ -228,6 +232,7 @@ export const portfolioData: ProfileData = {
       technologies: ["Next.js", "TypeScript", "Prisma", "Gemini"],
       imageUrl: "/projects/tahmin-oyunu.png",
       githubUrl: "https://github.com/rose-omer/Akilli-Tahmin-Oyunu",
+      liveUrl: "https://akilli-tahmin-oyunu.onrender.com/",
       category: "Web",
       features: [
         "Bayes güncellemesi ve bilgi kazancıyla soru seçimi",
