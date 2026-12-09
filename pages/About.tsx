@@ -183,7 +183,7 @@ const About: React.FC = () => {
           {portfolioData.references.map((ref, i) => (
             <Reveal key={ref.id} delayMs={(i % 2) * 100} className="bg-slate-800/30 p-6 rounded-xl border border-slate-700">
               <h3 className="text-lg font-bold text-white">{ref.name}</h3>
-              <p className="text-primary text-sm">{ref.role ? `${ref.role} @ ${ref.company}` : ref.company}</p>
+              <p className="text-primary text-sm">{ref.role} @ {ref.company}</p>
               <div className="mt-4 space-y-1 text-sm text-slate-400">
                 {ref.email && <p>Email: {ref.email}</p>}
                 {ref.phone && <p>Tel: {ref.phone}</p>}

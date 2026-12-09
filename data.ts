@@ -314,8 +314,10 @@ export const portfolioData: ProfileData = {
     {
       id: "ref3",
       name: "Yavuz Akay",
+      role: "Kurucu",
       company: "İyex Teknoloji",
-      email: "yavuz.akay@iyexteknoloji.com"
+      email: "yavuz.akay@iyexteknoloji.com",
+      location: "Ankara"
     }
   ]
 };
