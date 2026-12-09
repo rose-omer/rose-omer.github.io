@@ -46,7 +46,7 @@ export interface Certificate {
 export interface Reference {
   id: string;
   name: string;
-  role: string;
+  role?: string;
   company: string;
   email?: string;
   phone?: string;
