@@ -179,15 +179,17 @@ export const portfolioData: ProfileData = {
       title: "Dermoskopi Lezyon Sınıflandırma",
       shortDescription: "Dermoskopi görüntüsünden kalibre malign olasılığı ve Grad-CAM açıklaması veren hat.",
       fullDescription: "Eşiği doğrulama kümesinde seçen, olasılığı kalibre eden ve kararını Grad-CAM ile gösteren tekrarlanabilir bir PyTorch/timm hattı. Eğitim ve araştırma demosudur; tıbbi teşhis değildir.",
-      technologies: ["PyTorch", "timm", "Grad-CAM", "Python"],
+      technologies: ["PyTorch", "timm", "ONNX", "Grad-CAM", "Python"],
       imageUrl: "/projects/skin-lesion.png",
       githubUrl: "https://github.com/rose-omer/Skin-Cancer-Classification",
+      liveUrl: "https://skin-lesion-demo-2cf7.onrender.com/",
       category: "Makine Öğrenmesi",
       features: [
         "Doğrulama kümesinde seçilen karar eşiği",
         "Olasılık kalibrasyonu",
         "Grad-CAM ile görsel açıklama",
-        "Model yokken yanıltıcı sonuç göstermeyen demo"
+        "EfficientNetV2-S: resmî test kümesinde AUROC 0.963",
+        "Canlı demo ONNX ile torch kurmadan çalışır"
       ]
     },
     {
