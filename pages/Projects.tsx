@@ -47,7 +47,7 @@ const Projects: React.FC = () => {
       <div className="mb-10 text-center">
         <h1 className="text-4xl font-bold text-white mb-4">Projelerim</h1>
         <p className="text-slate-400 max-w-2xl mx-auto">
-          Görüntü işleme, makine öğrenmesi ve web üzerine geliştirdiğim projeler. Çoğunun kodu GitHub'da açık.
+          Görüntü işleme, makine öğrenmesi ve web üzerine geliştirdiğim projeler. Hepsinin kodu GitHub'da açık.
         </p>
       </div>
 

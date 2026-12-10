@@ -181,6 +181,7 @@ export const portfolioData: ProfileData = {
       fullDescription: "Telefonda çalışan kişisel gelir-gider defteri. Kira, fatura, taksit ve kart ekstrelerini maaştan maaşa gün gün yürütür; ödemelerden sonra günde ne kaldığını gösterir. Banka dökümlerini (CSV, Excel, PDF) cihazda okur ve düzenli ödemelerle eşleştirir. Sunucu ve hesap yoktur, internetsiz açılır; Android uygulaması Capacitor ile paketlenir. Görseldeki veriler uydurmadır.",
       technologies: ["React", "TypeScript", "Dexie", "Capacitor", "PWA"],
       imageUrl: "/projects/gelir-gider.png",
+      githubUrl: "https://github.com/rose-omer/gelir-gider",
       liveUrl: "https://rose-omer.github.io/gelir-gider/",
       category: "Web",
       features: [
