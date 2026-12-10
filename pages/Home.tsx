@@ -55,7 +55,7 @@ const principles = [
 
 const Home: React.FC = () => {
   const stats = [
-    { value: String(portfolioData.projects.length), label: 'Açık Kaynak Proje', color: 'text-primary' },
+    { value: String(portfolioData.projects.filter((p) => p.githubUrl).length), label: 'Açık Kaynak Proje', color: 'text-primary' },
     { value: String(portfolioData.experience.length), label: 'İş Deneyimi', color: 'text-accent' },
     { value: String(portfolioData.certificates.length), label: 'Sertifika / Bootcamp', color: 'text-violet-400' },
     { value: '2', label: 'Sahada Çalışan AI Ürünü', color: 'text-orange-400' },
