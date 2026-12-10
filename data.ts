@@ -175,6 +175,22 @@ export const portfolioData: ProfileData = {
       ]
     },
     {
+      id: "gelir-gider",
+      title: "Gelir Gider",
+      shortDescription: "Maaşa kadar günde ne kadar harcayabileceğini gösteren, verisi cihazda kalan bütçe defteri.",
+      fullDescription: "Telefonda çalışan kişisel gelir-gider defteri. Kira, fatura, taksit ve kart ekstrelerini maaştan maaşa gün gün yürütür; ödemelerden sonra günde ne kaldığını gösterir. Banka dökümlerini (CSV, Excel, PDF) cihazda okur ve düzenli ödemelerle eşleştirir. Sunucu ve hesap yoktur, internetsiz açılır; Android uygulaması Capacitor ile paketlenir. Görseldeki veriler uydurmadır.",
+      technologies: ["React", "TypeScript", "Dexie", "Capacitor", "PWA"],
+      imageUrl: "/projects/gelir-gider.png",
+      liveUrl: "https://rose-omer.github.io/gelir-gider/",
+      category: "Web",
+      features: [
+        "Ödeme planı: kart ekstresi, taksit ve faturalar gün gün",
+        "Banka dökümünü içe aktarma, tekrar eden satırı ayıklama",
+        "Harcama takvimi, bütçe sınırları ve birikim hedefi",
+        "Parolayla şifreli yedek (AES-GCM)"
+      ]
+    },
+    {
       id: "skin-lesion",
       title: "Dermoskopi Lezyon Sınıflandırma",
       shortDescription: "Dermoskopi görüntüsünden kalibre malign olasılığı ve Grad-CAM açıklaması veren hat.",
