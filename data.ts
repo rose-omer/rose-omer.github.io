@@ -317,7 +317,6 @@ export const portfolioData: ProfileData = {
       name: "Çağatay Yağmur",
       role: "Data Engineer",
       company: "BIS",
-      email: "cagataygmr@gmail.com",
       location: "İstanbul"
     },
     {
@@ -325,7 +324,6 @@ export const portfolioData: ProfileData = {
       name: "Mehmet Emre Doğan",
       role: "Software Developer",
       company: "Emar Proje",
-      email: "med@mehmetemredogan.tr",
       location: "Kayseri"
     },
     {
@@ -333,7 +331,6 @@ export const portfolioData: ProfileData = {
       name: "Yavuz Akay",
       role: "Kurucu",
       company: "İyex Teknoloji",
-      email: "yavuz.akay@iyexteknoloji.com",
       location: "Ankara"
     }
   ]
