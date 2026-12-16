@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, Loader2 } from 'lucide-react';
+import { MessageSquare, X, Send, Loader2 } from 'lucide-react';
 import { streamChatResponse } from '../services/geminiService';
 
 interface Message {
@@ -10,7 +10,7 @@ interface Message {
 const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', content: 'Merhaba! Ben AI asistanı. Ömer Faruk Köse\'nin portfolyosu ve OmerKSoft projeleri hakkında bana soru sorabilirsiniz.' }
+    { role: 'assistant', content: 'Merhaba! Ben AI asistanı. Ömer Faruk Köse\'nin portfolyosu ve projeleri hakkında bana soru sorabilirsiniz.' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -66,58 +66,53 @@ const ChatWidget: React.FC = () => {
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="AI asistanla sohbeti aç"
-          className="bg-primary hover:bg-indigo-600 text-white p-4 rounded-full shadow-lg transition-transform hover:scale-105 flex items-center justify-center animate-bounce-subtle"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-white shadow-raise transition-colors duration-150 ease-in-out hover:bg-brand-hover active:scale-[.98]"
         >
-          <MessageSquare size={24} />
+          <MessageSquare size={22} aria-hidden="true" />
         </button>
       )}
 
       {isOpen && (
-        <div className="bg-secondary border border-slate-700 rounded-2xl shadow-2xl w-80 sm:w-96 flex flex-col h-[500px] overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-300">
+        <div className="flex h-[500px] max-h-[calc(100vh-48px)] w-80 flex-col overflow-hidden rounded-xl border border-line bg-white shadow-raise motion-safe:animate-rise sm:w-96">
           {/* Header */}
-          <div className="bg-slate-900 p-4 flex justify-between items-center border-b border-slate-700">
-            <div className="flex items-center gap-2">
-              <div className="bg-primary/20 p-1.5 rounded-lg">
-                <Bot size={20} className="text-primary" />
-              </div>
-              <div>
-                <h3 className="text-white font-medium text-sm">Portfolio AI</h3>
-                <p className="text-xs text-slate-400">Gemini 2.5 Flash ile çalışır</p>
-              </div>
+          <div className="flex items-center justify-between border-b border-line p-4">
+            <div>
+              <h3 className="text-sm font-semibold text-ink">Portfolyo asistanı</h3>
+              <p className="text-[13px] text-muted">Gemini 2.5 Flash ile çalışır</p>
             </div>
             <button 
               type="button"
               onClick={() => setIsOpen(false)}
               aria-label="Sohbeti kapat"
-              className="text-slate-400 hover:text-white transition-colors"
+              className="-mr-2 inline-grid h-11 w-11 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-gray-100 hover:text-ink"
             >
-              <X size={20} />
+              <X size={18} aria-hidden="true" />
             </button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900/50">
+          <div className="flex-1 space-y-4 overflow-y-auto bg-wash p-4">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] rounded-xl px-4 py-2.5 text-[15px] leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-primary text-white rounded-br-none'
-                      : 'bg-slate-800 text-slate-200 rounded-bl-none border border-slate-700'
+                      ? 'rounded-br-sm bg-brand text-white'
+                      : 'rounded-bl-sm border border-line bg-white text-ink'
                   }`}
                 >
                   {msg.content}
                 </div>
-              </div>
+            </div>
             ))}
             <div ref={messagesEndRef} />
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSubmit} className="p-3 bg-slate-900 border-t border-slate-700">
+          <form onSubmit={handleSubmit} className="border-t border-line bg-white p-3">
             <div className="relative flex items-center">
               <input
                 type="text"
@@ -125,16 +120,16 @@ const ChatWidget: React.FC = () => {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Bir soru sor..."
                 aria-label="Soru"
-                className="w-full bg-slate-800 text-white placeholder-slate-400 rounded-xl py-3 pl-4 pr-12 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 border border-slate-700"
+                className="w-full rounded-lg border border-line-strong bg-white py-3 pl-4 pr-12 text-base text-ink placeholder:text-soft focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 disabled={isLoading}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
                 aria-label="Gönder"
-                className="absolute right-2 p-1.5 text-primary hover:text-indigo-400 disabled:opacity-50 transition-colors"
+                className="absolute right-1 inline-grid h-11 w-11 place-items-center text-brand transition-colors hover:text-brand-hover disabled:opacity-50"
               >
-                {isLoading ? <Loader2 size={20} className="animate-spin" /> : <Send size={20} />}
+                {isLoading ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <Send size={20} aria-hidden="true" />}
               </button>
             </div>
           </form>
