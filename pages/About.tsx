@@ -1,217 +1,270 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Download } from 'lucide-react';
 import { portfolioData } from '../data';
-import { Briefcase, GraduationCap, Code2, Award, Users, Download } from 'lucide-react';
 import Reveal from '../components/Reveal';
-import { useInView } from '../hooks/useInView';
+import Section from '../components/Section';
 import { motionAllowed } from '../utils/motion';
-import { Skill } from '../types';
 
-// Şirket logosu; dosya yoksa baş harfler. Ad yanında yazılı olduğu için görsel süs sayılır.
-const CompanyLogo: React.FC<{ company: string; logo?: string }> = ({ company, logo }) => {
-  const box = 'h-12 w-12 shrink-0 rounded-xl border border-slate-700 overflow-hidden';
-  if (logo) {
-    return <img src={logo} alt="" aria-hidden="true" className={`${box} object-cover bg-slate-900`} loading="lazy" />;
-  }
-  const words = company.split(' ');
-  const initials = (words.length > 1 ? words[0][0] + words[1][0] : company.slice(0, 2)).toLocaleUpperCase('tr');
+const { bio, cvUrl, experience, education, skills, certificates, references } = portfolioData;
+
+interface TimelineItem {
+  id: string;
+  date: string;
+  /** Tarihin altında küçük not (ör. staj dönemi) */
+  note?: string;
+  title: string;
+  org: string;
+  /** Kurumun yanında soluk yazı (yer, çalışma biçimi, not) */
+  place?: string;
+  lines: string[];
+  now?: boolean;
+}
+
+// "Tarih · Yer (not)" biçimindeki dönemi parçalarına ayırır.
+const splitPeriod = (period: string) => {
+  const [date, ...rest] = period.split(' · ');
+  const tail = rest.join(' · ');
+  const m = tail.match(/^(.*?)\s*\((.+)\)$/);
+  return { date, place: (m ? m[1] : tail) || undefined, note: m?.[2] };
+};
+
+const timeline: TimelineItem[] = [
+  ...experience.map((exp) => {
+    const { date, place, note } = splitPeriod(exp.period);
+    return {
+      id: exp.id,
+      date,
+      note,
+      title: exp.role,
+      org: exp.company,
+      place,
+      lines: exp.description.split('\n').filter(Boolean),
+      now: /günümüz/i.test(exp.period),
+    };
+  }),
+  ...education.map((edu) => ({
+    id: edu.id,
+    date: edu.period,
+    title: edu.degree,
+    org: edu.school,
+    place: edu.description,
+    lines: [],
+  })),
+];
+
+// Yetenekler kategoriye göre, verideki sırayla gruplanır.
+const skillGroups = skills.reduce<{ name: string; items: string[] }[]>((groups, s) => {
+  const g = groups.find((x) => x.name === s.category);
+  if (g) g.items.push(s.name);
+  else groups.push({ name: s.category, items: [s.name] });
+  return groups;
+}, []);
+
+// "IyexVMS: ..." satırında ürün adını kalın yazar.
+const Line: React.FC<{ text: string }> = ({ text }) => {
+  const i = text.indexOf(': ');
+  if (i < 1 || i > 24) return <>{text}</>;
   return (
-    <div className={`${box} flex items-center justify-center bg-slate-800 text-sm font-bold text-slate-300`} aria-hidden="true">
-      {initials}
-    </div>
+    <>
+      <strong className="font-semibold text-ink">{text.slice(0, i)}:</strong> {text.slice(i + 2)}
+    </>
   );
 };
 
-// Çubuk ekrana girince 0'dan seviyesine dolar.
-const SkillBar: React.FC<{ skill: Skill }> = ({ skill }) => {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3, motionAllowed());
-  return (
-    <div ref={ref}>
-      <div className="flex justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <span className="text-slate-200 font-medium">{skill.name}</span>
-          <span className="text-[10px] uppercase tracking-wider text-slate-500 bg-slate-800 px-1.5 py-0.5 rounded">{skill.category}</span>
-        </div>
-        <span className="text-slate-500 text-sm">{skill.level}%</span>
-      </div>
-      <div className="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
-        <div
-          className="h-full bg-gradient-to-r from-primary to-accent rounded-full transition-all duration-1000 ease-out"
-          style={{ width: inView ? `${skill.level}%` : '0%' }}
-        ></div>
-      </div>
-    </div>
-  );
-};
+// Zaman çizgisi: gri iz üstünde mavi çizgi kaydırdıkça aşağı uzar; geçilen nokta dolar.
+const Timeline: React.FC<{ items: TimelineItem[] }> = ({ items }) => {
+  const listRef = useRef<HTMLOListElement>(null);
+  const trackRef = useRef<HTMLSpanElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
 
-const About: React.FC = () => {
-  // Zaman çizgisi, ekranın %60 hizasına kadar kaydırılan kısmı kadar dolar.
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const [lineProgress, setLineProgress] = useState(motionAllowed() ? 0 : 1);
-
-  useEffect(() => {
-    if (!motionAllowed()) return;
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const track = trackRef.current;
+    const fill = fillRef.current;
+    if (!list || !track || !fill) return;
+    const motion = motionAllowed();
+    const rows: HTMLElement[] = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'));
+    let ys: number[] = [];
     let frame = 0;
-    const update = () => {
+
+    // Nokta merkezlerinin listeye göre yüksekliği; iz ve dolgu ilk noktadan son noktaya uzanır.
+    const measure = () => {
+      ys = rows.map((li) => li.offsetTop + (li.querySelector<HTMLElement>('[data-rail]')?.offsetTop ?? 0) + 12.5);
+      const rail = rows[0]?.querySelector<HTMLElement>('[data-rail]');
+      if (!rail) return;
+      const left = `${rows[0].offsetLeft + rail.offsetLeft + 9}px`;
+      const h = `${Math.max(0, ys[ys.length - 1] - ys[0])}px`;
+      for (const el of [track, fill]) {
+        el.style.left = left;
+        el.style.top = `${ys[0]}px`;
+        el.style.height = h;
+      }
+    };
+    // Ekranın %60 hizası çizginin ucudur; azaltılmış harekette çizgi baştan dolu.
+    const paint = () => {
       frame = 0;
-      const el = timelineRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      setLineProgress(Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height)));
+      const top = list.getBoundingClientRect().top;
+      const mark = window.innerHeight * 0.6;
+      const h = ys[ys.length - 1] - ys[0];
+      const p = motion && h > 0 ? Math.min(1, Math.max(0, (mark - (top + ys[0])) / h)) : 1;
+      fill.style.transform = `scaleY(${p.toFixed(4)})`;
+      rows.forEach((li, i) => {
+        li.dataset.on = String(!motion || top + ys[i] <= mark + 0.5);
+      });
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+      if (!frame) frame = requestAnimationFrame(paint);
     };
-    update();
+    const relayout = () => {
+      measure();
+      schedule();
+    };
+
+    relayout();
+    const ro = new ResizeObserver(relayout);
+    ro.observe(list);
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', relayout);
     return () => {
+      ro.disconnect();
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', relayout);
       cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {/* Header */}
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold text-white mb-4">Hakkımda</h1>
-        <div className="h-1 w-20 bg-primary rounded-full mb-6"></div>
-        <p className="text-lg text-slate-300 leading-relaxed">
-          {portfolioData.bio}
-        </p>
-        {portfolioData.cvUrl && (
-          <a
-            href={portfolioData.cvUrl}
-            download
-            className="mt-6 inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white px-6 py-3 rounded-lg font-medium border border-slate-600 transition-colors"
-          >
-            <Download size={20} aria-hidden="true" />
-            CV'yi İndir (PDF)
+    <ol ref={listRef} className="relative">
+      <span ref={trackRef} aria-hidden="true" className="pointer-events-none absolute w-px bg-line" />
+      <span
+        ref={fillRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute w-px origin-top bg-brand"
+        style={{ transform: 'scaleY(0)' }}
+      />
+      {items.map((item, i) => (
+        <Reveal
+          as="li"
+          key={item.id}
+          index={i}
+          className="group/tl relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-3.5 pb-7 last:pb-0 md:grid-cols-[190px_20px_minmax(0,1fr)] md:gap-x-5 md:pb-9"
+        >
+          <p className="col-start-2 row-start-1 text-[15px] tabular-nums text-muted md:col-start-1 md:pt-0.5">
+            {item.date}
+            {item.note && <span className="block text-sm text-muted md:mt-0.5">{item.note}</span>}
+          </p>
+          {/* Nokta: geçilince mavi; şimdiki iş açık mavi halkalı */}
+          <span data-rail aria-hidden="true" className="relative col-start-1 row-span-2 row-start-1 md:col-start-2 md:row-span-1">
+            <span
+              className={`absolute left-[5px] top-2 z-[1] h-[9px] w-[9px] rounded-full border-[1.5px] border-line-strong bg-white transition-colors duration-300 ease-in-out group-data-[on=true]/tl:border-brand group-data-[on=true]/tl:bg-brand ${
+                item.now ? 'ring-4 ring-brand-tint' : ''
+              }`}
+            />
+          </span>
+          <div className="col-start-2 row-start-2 mt-1 min-w-0 md:col-start-3 md:row-start-1 md:mt-0">
+            <h3 className="text-[19px] font-semibold leading-[1.35] tracking-[-0.01em]">{item.title}</h3>
+            <p className="mt-0.5 text-muted">
+              {item.org}
+              {item.place && <span> · {item.place}</span>}
+            </p>
+            {item.lines.length > 1 ? (
+              <ul className="mt-3.5 grid max-w-[68ch] gap-2 text-muted">
+                {item.lines.map((line) => (
+                  <li
+                    key={line}
+                    className="relative pl-[18px] before:absolute before:left-0.5 before:top-[12px] before:h-[1.5px] before:w-1.5 before:bg-brand before:content-['']"
+                  >
+                    <Line text={line} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              item.lines[0] && <p className="mt-3 max-w-[68ch] text-muted">{item.lines[0]}</p>
+            )}
+          </div>
+        </Reveal>
+      ))}
+    </ol>
+  );
+};
+
+const About: React.FC = () => (
+  <>
+    {/* Sayfa başı */}
+    <Reveal className="wrap pt-12 md:pt-20">
+      <h1 className="text-display font-semibold">Hakkımda</h1>
+      <p className="mt-6 max-w-[700px] text-lead text-muted">{bio}</p>
+      <div className="mt-9 flex flex-wrap gap-3 max-md:mt-7">
+        <Link to="/contact" className="btn btn-primary">
+          İletişime geç <ArrowRight size={16} strokeWidth={1.75} className="nudge-r" aria-hidden="true" />
+        </Link>
+        {cvUrl && (
+          <a href={cvUrl} download className="btn btn-secondary">
+            CV'yi indir <Download size={16} strokeWidth={1.75} className="nudge-d" aria-hidden="true" />
           </a>
         )}
       </div>
+    </Reveal>
 
-      {/* Experience Section */}
-      <div className="mb-12">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-primary/20 p-2 rounded-lg">
-            <Briefcase className="text-primary" size={24} />
-          </div>
-          <h2 className="text-2xl font-bold text-white">İş Deneyimi</h2>
-        </div>
-        <div ref={timelineRef} className="relative space-y-8">
-          {/* Zaman çizgisi: gri iz, üstünde kaydırdıkça uzayan renkli çizgi. */}
-          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-700" aria-hidden="true"></div>
-          <div
-            className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary to-accent origin-top"
-            style={{ transform: `scaleY(${lineProgress})` }}
-            aria-hidden="true"
-          ></div>
-          {portfolioData.experience.map((exp) => (
-            <Reveal key={exp.id} className="relative pl-8">
-              <div className="absolute -left-[7px] top-1.5 w-4 h-4 rounded-full bg-primary border-2 border-slate-900" aria-hidden="true"></div>
-              <div className="flex items-start gap-4 mb-2">
-                <CompanyLogo company={exp.company} logo={exp.logo} />
-                <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                    <span className="text-primary font-medium">{exp.company}</span>
-                    <span className="text-sm text-slate-500 bg-slate-800/50 px-2 py-0.5 rounded self-start sm:self-auto">{exp.period}</span>
-                  </div>
-                </div>
+    {/* Deneyim ve eğitim; yanında yetenekler */}
+    <Section
+      title="Deneyim ve eğitim"
+      lead="Şubat 2026'da İyex Teknoloji'de staja başladım, Haziran 2026'dan beri aynı ekipte mühendisim."
+    >
+      <div className="grid gap-14 lg:grid-cols-[minmax(0,740px)_minmax(280px,1fr)] lg:gap-20">
+        <Timeline items={timeline} />
+        <Reveal as="section" className="self-start" delayMs={90}>
+          <h3 className="mb-2 text-[19px] font-semibold leading-[1.3]">Yetenekler</h3>
+          <dl className="border-t border-ink">
+            {skillGroups.map((g) => (
+              <div key={g.name} className="border-b border-line py-4">
+                <dt className="text-sm font-semibold text-muted">{g.name}</dt>
+                <dd className="mt-1">{g.items.join(', ')}</dd>
               </div>
-              <p className="text-slate-400 whitespace-pre-line">{exp.description}</p>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </dl>
+          {cvUrl && (
+            <a href={cvUrl} download className="link-arrow mt-4">
+              Ayrıntılı özgeçmiş <Download size={16} strokeWidth={1.75} className="nudge-d" aria-hidden="true" />
+            </a>
+          )}
+        </Reveal>
       </div>
+    </Section>
 
-      {/* Education Section */}
-      <div className="mb-12">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-primary/20 p-2 rounded-lg">
-            <GraduationCap className="text-primary" size={24} />
-          </div>
-          <h2 className="text-2xl font-bold text-white">Eğitim</h2>
-        </div>
-        <div className="space-y-6">
-          {portfolioData.education.map((edu) => (
-            <Reveal key={edu.id} className="bg-slate-800/30 p-6 rounded-xl border border-slate-700">
-              <h3 className="text-xl font-bold text-white">{edu.degree}</h3>
-              <p className="text-primary mt-1">{edu.school}</p>
-              <p className="text-sm text-slate-500 mt-1">{edu.period}</p>
-              {edu.description && (
-                <p className="text-slate-400 mt-3">{edu.description}</p>
-              )}
-            </Reveal>
+    {/* Sertifikalar ve referanslar */}
+    <div className="section wrap grid gap-20 lg:grid-cols-2 max-md:gap-16">
+      <Reveal as="section">
+        <h2 id="sertifikalar" className="section-title mb-6">Sertifikalar</h2>
+        <ul aria-labelledby="sertifikalar" className="border-t border-ink">
+          {certificates.map((cert) => (
+            <li key={cert.id} className="border-b border-line py-4">
+              <p className="font-medium">{cert.title}</p>
+              <p className="mt-0.5 text-muted">
+                {cert.issuer}
+                {cert.date && ` · ${cert.date}`}
+              </p>
+            </li>
           ))}
-        </div>
-      </div>
-
-      {/* Certificates Section */}
-      <div className="mb-12">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-primary/20 p-2 rounded-lg">
-            <Award className="text-primary" size={24} />
-          </div>
-          <h2 className="text-2xl font-bold text-white">Sertifikalar</h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {portfolioData.certificates.map((cert, i) => (
-            <Reveal key={cert.id} delayMs={(i % 2) * 100} className="bg-slate-800/30 p-4 rounded-xl border border-slate-700 flex items-start gap-3">
-              <Award className="text-accent shrink-0 mt-1" size={18} />
-              <div>
-                <h4 className="text-white font-medium">{cert.title}</h4>
-                <p className="text-sm text-slate-500">{cert.issuer} {cert.date && `• ${cert.date}`}</p>
-              </div>
-            </Reveal>
+        </ul>
+      </Reveal>
+      <Reveal as="section" delayMs={90}>
+        <h2 id="referanslar" className="section-title">Referanslar</h2>
+        <p className="mb-6 mt-3 text-muted">İletişim bilgileri istenirse verilir.</p>
+        <ul aria-labelledby="referanslar" className="border-t border-ink">
+          {references.map((ref) => (
+            <li key={ref.id} className="border-b border-line py-4">
+              <p className="font-medium">{ref.name}</p>
+              <p className="mt-0.5 text-muted">
+                {ref.role} · {ref.company}
+              </p>
+            </li>
           ))}
-        </div>
-      </div>
-
-      {/* References Section */}
-      <div className="mb-12">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-primary/20 p-2 rounded-lg">
-            <Users className="text-primary" size={24} />
-          </div>
-          <h2 className="text-2xl font-bold text-white">Referanslar</h2>
-        </div>
-        <p className="-mt-3 mb-6 text-sm text-slate-400">Telefon numaraları istenirse verilir.</p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {portfolioData.references.map((ref, i) => (
-            <Reveal key={ref.id} delayMs={(i % 2) * 100} className="bg-slate-800/30 p-6 rounded-xl border border-slate-700">
-              <h3 className="text-lg font-bold text-white">{ref.name}</h3>
-              <p className="text-primary text-sm">{ref.role} @ {ref.company}</p>
-              <div className="mt-4 space-y-1 text-sm text-slate-400">
-                {ref.email && <p>Email: {ref.email}</p>}
-                {ref.phone && <p>Tel: {ref.phone}</p>}
-                {ref.location && <p>Konum: {ref.location}</p>}
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-
-      {/* Skills Section */}
-      <div>
-        <div className="flex items-center gap-3 mb-6">
-          <div className="bg-primary/20 p-2 rounded-lg">
-            <Code2 className="text-primary" size={24} />
-          </div>
-          <h2 className="text-2xl font-bold text-white">Yetenekler</h2>
-        </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-          {portfolioData.skills.map((skill) => (
-            <SkillBar key={skill.name} skill={skill} />
-          ))}
-        </div>
-      </div>
-
+        </ul>
+      </Reveal>
     </div>
-  );
-};
+  </>
+);
 
 export default About;
