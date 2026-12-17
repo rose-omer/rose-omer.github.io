@@ -24,7 +24,7 @@ Derin öğrenme modellerini sahada, kapalı ağda çalışan ürünlere dönüş
 ## Capabilities and Constraints
 - Sayfalar: Ana Sayfa, Hakkımda, Projeler, Proje Detayı, Dersler, İletişim, 404.
 - Mevcut yığın: React 18 + Vite + Tailwind, HashRouter, statik yayın.
-- IyexVMS ve Lastiksayar (İyex işleri) yalnız metinle anlatılır: ekran görüntüsü, şema ya da temsilî görsel yok.
+- İyex işleri (IyexVMS, Lastiksayar) projeler bölümünde kısa açıklama, teknoloji listesi ve akış şemasıyla gösterilir; ekran görüntüsü, müşteri ya da saha bilgisi yok.
 - İletişim formunun uç noktası boş; gönderim e-posta uygulamasını açar.
 - Sohbet (Gemini) widget'ı isteğe bağlı; korunması şart değil.
 - Üçüncü kişilerin (referanslar) iletişim bilgisi yayımlanmaz.
@@ -39,12 +39,13 @@ Derin öğrenme modellerini sahada, kapalı ağda çalışan ürünlere dönüş
 - Dersler içeriği: `dersler.ts`, `dersler-elle.ts`.
 - Proje görselleri: `public/projects/`; CV: `public/cv/Omer-Faruk-Kose-CV.pdf`; OG görseli: `public/og-image.png`.
 - Ölçümler: günde ~1.200 lastik, %94–96 OCR, 3 sahada çalışan video sistemi.
-- Yok: İyex ürünlerinin görseli, müşteri yorumu. Bunlar uydurulmaz.
+- İyex işleri (IyexVMS, Lastiksayar): kısa açıklama, teknoloji listesi ve akış şeması (`data.ts`, `components/PipelineDiagram.tsx`).
+- Yok: İyex ürünlerinin ekran görüntüsü, müşteri ya da saha bilgisi, müşteri yorumu. Bunlar uydurulmaz.
 
 ## Product Principles
 1. İş önce gelir: en güçlü kanıt ilk ekranlarda görünür.
 2. Ölçülmüş sonuç konuşur; uydurma ölçü (yüzdeli yetenek gibi) kullanılmaz.
-3. Gizli iş gizli kalır; İyex işleri yalnız metinle anlatılır.
+3. Gizli iş gizli kalır: İyex işleri (IyexVMS, Lastiksayar) projeler bölümünde kısa açıklama, teknoloji listesi ve akış şemasıyla gösterilir; ekran görüntüsü, müşteri ya da saha bilgisi yok.
 4. İletişim ve CV her sayfadan bir adımda ulaşılır.
 
 ## Accessibility & Inclusion

@@ -41,4 +41,4 @@ Kaynak: `tailwind.config.js`. Metin kontrastı en az 4.5:1.
 - Dokunma hedefi en az 44 px.
 
 ## Yasak
-Gradyan metin, cam efekti, renkli kare içinde ikon, istatistik sayı ızgarası, sekme/zıplama eğrisi, yüzdeli yetenek çubuğu, İyex ürünlerinin görseli.
+Gradyan metin, cam efekti, renkli kare içinde ikon, istatistik sayı ızgarası, sekme/zıplama eğrisi, yüzdeli yetenek çubuğu, İyex ürünlerinin ekran görüntüsü (İyex işleri yalnız soyut akış şemasıyla gösterilir).
