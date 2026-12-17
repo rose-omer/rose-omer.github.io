@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import { portfolioData } from '../data';
 import ProjectCover from '../components/ProjectCover';
 import ImageLightbox from '../components/ImageLightbox';
+import PipelineDiagram from '../components/PipelineDiagram';
 import Reveal from '../components/Reveal';
 import NotFound from './NotFound';
 
@@ -49,7 +50,9 @@ const ProjectDetail: React.FC = () => {
 
       <Reveal as="header" className="mt-6 max-w-[860px] md:mt-10">
         <h1 className="text-display font-semibold">{project.title}</h1>
-        <p className="mt-4 text-[15px] font-medium text-muted">{project.category}</p>
+        <p className="mt-4 text-[15px] font-medium text-muted">
+          {project.org ? `${project.org} · ${project.category}` : project.category}
+        </p>
         <p className="mt-5 max-w-[700px] text-lead text-muted">{project.shortDescription}</p>
         {actions.length > 0 && (
           <div className="mt-8 flex flex-wrap gap-3">
@@ -71,15 +74,20 @@ const ProjectDetail: React.FC = () => {
       </Reveal>
 
       <Reveal delayMs={90} className="mt-12 md:mt-16">
-        <figure className="group">
-          {project.imageUrl ? (
-            <ImageLightbox src={project.imageUrl} alt={`${project.title} ekran görüntüsü`}>
-              {cover}
-            </ImageLightbox>
-          ) : (
-            cover
-          )}
-        </figure>
+        {/* İyex işleri: ekran görüntüsü yerine canlı akış şeması */}
+        {project.diagram ? (
+          <PipelineDiagram variant={project.diagram} />
+        ) : (
+          <figure className="group">
+            {project.imageUrl ? (
+              <ImageLightbox src={project.imageUrl} alt={`${project.title} ekran görüntüsü`}>
+                {cover}
+              </ImageLightbox>
+            ) : (
+              cover
+            )}
+          </figure>
+        )}
       </Reveal>
 
       <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-20">

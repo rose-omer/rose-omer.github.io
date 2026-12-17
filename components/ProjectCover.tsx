@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Project } from '../types';
+import PipelineDiagram from './PipelineDiagram';
 
 interface ProjectCoverProps {
   project: Project;
@@ -78,7 +79,7 @@ const Fallback: React.FC<{ project: Project }> = ({ project }) => {
   );
 };
 
-// Proje görseli: beyaz çerçeve içinde ekran görüntüsü; görsel yoksa ya da yüklenmezse sade çizim.
+// Proje görseli: beyaz çerçeve içinde ekran görüntüsü; görsel yoksa akış şeması ya da sade çizim.
 const ProjectCover: React.FC<ProjectCoverProps> = ({ project, className = '', imgClassName = '', panOnHover = false, framed = true }) => {
   const boxRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -127,6 +128,8 @@ const ProjectCover: React.FC<ProjectCoverProps> = ({ project, className = '', im
             className={`block w-full object-cover object-top ${panClass} ${imgClassName}`}
             style={panOnHover ? { transitionDuration: 'var(--pan-ms, 700ms)' } : undefined}
           />
+        ) : project.diagram ? (
+          <PipelineDiagram variant={project.diagram} compact label={project.title} />
         ) : (
           <Fallback project={project} />
         )}

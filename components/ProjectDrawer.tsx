@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Download, X } from 'lucide-react';
 import { Project } from '../types';
 import { motionAllowed } from '../utils/motion';
+import ProjectCover from './ProjectCover';
 
 interface ProjectDrawerProps {
   /** Gösterilecek proje; null ise panel kapanır */
@@ -117,6 +118,9 @@ const ProjectDrawer: React.FC<ProjectDrawerProps> = ({ project, onClose }) => {
           </button>
         </div>
         <p className="mt-1.5 font-mono text-[13px] uppercase tracking-[0.02em] text-muted">{current.category}</p>
+        {current.org && <p className="mt-1 text-[15px] text-muted">{current.org}</p>}
+        {/* Görsel yerine küçük akış şeması (İyex işleri) */}
+        {current.diagram && <ProjectCover project={current} className="mt-6 h-[164px] sm:h-[180px]" />}
         <p id={descId} className="mt-5 text-[17px] text-ink">
           {current.shortDescription}
         </p>

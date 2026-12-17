@@ -132,7 +132,7 @@ const Projects: React.FC = () => {
       <Section
         headingLevel={1}
         title="Projeler"
-        lead="Görüntü işleme, makine öğrenmesi ve web üzerine geliştirdiğim projeler. Hepsinin kodu GitHub'da açık."
+        lead="Görüntü işleme, makine öğrenmesi ve web üzerine geliştirdiğim projeler. İyex işleri kapalı kaynak; diğerlerinin kodu GitHub'da açık."
         actions={<Filter options={filterOptions} value={active} onChange={choose} label="Projeleri kategoriye göre süz" />}
         className="pt-12 md:pt-20"
       >
@@ -160,6 +160,12 @@ const Projects: React.FC = () => {
                           {p.title}
                         </button>
                       </h2>
+                      {/* İş yeri: yalnız şirket adı (ör. "İyex Teknoloji") */}
+                      {p.org && (
+                        <span className="ml-auto whitespace-nowrap text-sm font-medium text-muted">
+                          {p.org.split(' · ')[0]}
+                        </span>
+                      )}
                       <ArrowRight size={18} aria-hidden="true" className="nudge-r text-soft group-hover:text-brand" />
                     </div>
                     <p className="mt-1.5 max-w-[520px] text-muted">{p.shortDescription}</p>
