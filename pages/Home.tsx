@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { portfolioData } from '../data';
 import { asamalar } from '../dersler';
 import { Project } from '../types';
+import CountUp from '../components/CountUp';
+import PipelineDiagram from '../components/PipelineDiagram';
 import ProjectCover from '../components/ProjectCover';
 import ProjectDrawer from '../components/ProjectDrawer';
 import Reveal from '../components/Reveal';
@@ -37,6 +39,18 @@ const moduleCount = asamalar.reduce((sum, a) => sum + a.moduller.length, 0);
 
 // Giriş koreografisi: rol, iddia kelimeleri, destek cümlesi, düğmeler (ms).
 const delay = (ms: number) => ({ animationDelay: `${ms}ms` });
+
+// Cümle içi sayaç: son değerin görünmez kopyası yeri ayırır, satırlar sayarken kaymaz.
+const InlineCount: React.FC<{ value: string; prefix?: string; suffix?: string }> = ({ value, prefix = '', suffix = '' }) => (
+  <span className="inline-grid">
+    <span className="invisible col-start-1 row-start-1" aria-hidden="true">
+      {prefix}
+      {value}
+      {suffix}
+    </span>
+    <CountUp value={value} prefix={prefix} suffix={suffix} durationMs={1400} className="col-start-1 row-start-1 text-right" />
+  </span>
+);
 
 const Home: React.FC = () => {
   const { email, cvUrl, github, linkedin, projects } = portfolioData;
@@ -81,8 +95,15 @@ const Home: React.FC = () => {
           ))}
         </h1>
         <p className="mt-5 max-w-[700px] text-lead text-muted motion-safe:animate-rise md:mt-[26px]" style={delay(300)}>
-          İyex Teknoloji’de <strong className="font-semibold text-ink">günde ~1.200 lastik okuyan OCR sistemi (%94–96)</strong>{' '}
-          ve <strong className="font-semibold text-ink">3 sahada çalışan YOLO tabanlı video yönetim sistemi</strong>{' '}
+          İyex Teknoloji’de{' '}
+          <strong className="font-semibold text-ink">
+            günde <InlineCount prefix="~" value="1.200" /> lastik okuyan OCR sistemi (
+            <InlineCount prefix="%" value="94" suffix="–96" />)
+          </strong>{' '}
+          ve{' '}
+          <strong className="font-semibold text-ink">
+            <InlineCount value="3" /> sahada çalışan YOLO tabanlı video yönetim sistemi
+          </strong>{' '}
           geliştiriyorum. İkisi de kapalı ağda; FastAPI, PostgreSQL ve React ile çalışıyor.
         </p>
         <div
@@ -174,6 +195,16 @@ const Home: React.FC = () => {
         {/* Telefonda bağlantı kartların altında: ilk ekranda iş görünsün */}
         {allProjectsLink('mt-8 md:hidden')}
       </section>
+
+      {/* Akış şeması: projelerden sonra, ilkelerden önce */}
+      <Section
+        title="Kameradan panele"
+        lead="Kurduğum görüntü işleme sistemlerinde veri bu yolu izler: kameradan modele, modelden panele."
+      >
+        <Reveal>
+          <PipelineDiagram />
+        </Reveal>
+      </Section>
 
       {/* Nasıl çalışırım: metin önde */}
       <Section
