@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Maximize2, X } from 'lucide-react';
 
 interface ImageLightboxProps {
@@ -7,21 +7,52 @@ interface ImageLightboxProps {
   children: React.ReactNode; // küçük görünüm; tıklanınca büyük görsel açılır
 }
 
-// Yerel <dialog>: odak içeride kalır, Esc kapatır, odak açan düğmeye döner.
+// Yerel <dialog>: odak içeride kalır, Esc kapatır, kaydırma kilitlenir; kapanınca odak düğmeye döner.
 const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, children }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const close = () => dialogRef.current?.close();
+
+  const open = () => {
+    const d = dialogRef.current;
+    if (!d || d.open) return;
+    document.documentElement.classList.add('scroll-lock');
+    d.showModal();
+  };
+
+  // Kapanış (Esc, düğme, arka plan): kilit kalkar, odak açan düğmeye döner.
+  // `close` olayı her ortamda güvenilir gelmediği için `open` özniteliği izlenir.
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    const mo = new MutationObserver(() => {
+      if (d.open) return;
+      document.documentElement.classList.remove('scroll-lock');
+      triggerRef.current?.focus({ preventScroll: true });
+    });
+    mo.observe(d, { attributes: true, attributeFilter: ['open'] });
+    return () => {
+      mo.disconnect();
+      // Sayfa açıkken kapanırsa kilit kalmasın.
+      document.documentElement.classList.remove('scroll-lock');
+    };
+  }, []);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
-        onClick={() => dialogRef.current?.showModal()}
-        className="group relative block w-full rounded-2xl text-left cursor-zoom-in"
+        onClick={open}
+        aria-haspopup="dialog"
+        className="group relative block w-full cursor-zoom-in rounded-[12px] text-left"
         aria-label={`${alt}: büyüt`}
       >
         {children}
-        <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-lg bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-200 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-ink shadow-tab opacity-0 transition-opacity duration-150 ease-in-out group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+        >
           <Maximize2 size={14} /> Büyüt
         </span>
       </button>
@@ -33,13 +64,17 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({ src, alt, children }) => 
           // Yalnız boş alana (arka plana) tıklayınca kapanır.
           if (e.target === e.currentTarget) close();
         }}
-        className="m-auto max-w-[95vw] max-h-[92vh] overflow-visible bg-transparent p-0 backdrop:bg-slate-950/85 backdrop:backdrop-blur-sm open:motion-safe:animate-zoom-in"
+        className="m-auto max-h-[92vh] max-w-[95vw] overflow-visible bg-transparent p-0 backdrop:bg-ink/75 open:motion-safe:animate-zoom-in"
       >
-        <img src={src} alt={alt} className="block max-w-[95vw] max-h-[88vh] rounded-xl border border-slate-700 object-contain" />
+        <img
+          src={src}
+          alt={alt}
+          className="block max-h-[88vh] max-w-[calc(95vw-8px)] rounded-[12px] border border-line bg-white object-contain"
+        />
         <button
           type="button"
           onClick={close}
-          className="absolute -top-3 -right-3 rounded-full bg-slate-800 border border-slate-600 p-2 text-slate-200 hover:bg-slate-700 hover:text-white"
+          className="absolute -right-2 -top-2 inline-grid h-11 w-11 place-items-center rounded-full border border-line bg-white text-ink shadow-tab transition-colors duration-150 ease-in-out hover:bg-wash sm:-right-4 sm:-top-4"
           aria-label="Kapat"
         >
           <X size={18} aria-hidden="true" />

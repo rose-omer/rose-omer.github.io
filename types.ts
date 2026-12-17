@@ -10,6 +10,10 @@ export interface Project {
   downloadUrl?: string; // telefona kurulum sayfası
   category: string;
   features: string[];
+  /** Görsel yerine gösterilen akış şeması (PipelineDiagram çeşidi) */
+  diagram?: 'vms' | 'lastik';
+  /** İş yeri ve kaynak durumu, ör. "İyex Teknoloji · kapalı kaynak" */
+  org?: string;
 }
 
 export interface Skill {

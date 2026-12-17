@@ -89,6 +89,37 @@ export const portfolioData: ProfileData = {
     }
   ],
   projects: [
+    // İyex işleri: kapalı kaynak; görsel yerine akış şeması. Olgular yalnız exp-iyex'ten.
+    {
+      id: "iyexvms",
+      title: "IyexVMS",
+      shortDescription: "Güvenlik kameralarını yapay zekâ ile izleyen, kapalı ağda çalışan video yönetim sistemi.",
+      fullDescription: "YOLO modellerini kameralara bağladım; hangi modelin hangi bölgede ve saatte çalışacağını seçen kural motorunu yazdım. Her kamera ayrı süreçte çalışır; çöken süreç kendiliğinden yeniden başlar. Sistem 3 sahada aktif.",
+      technologies: ["Python", "YOLO", "FastAPI", "PostgreSQL", "React"],
+      category: "Görüntü İşleme",
+      org: "İyex Teknoloji · kapalı kaynak",
+      diagram: "vms",
+      features: [
+        "YOLO modelleri kameralara bağlı; sistem 3 sahada aktif",
+        "Hangi modelin hangi bölgede ve saatte çalışacağını seçen kural motoru",
+        "Her kamera ayrı süreçte; çöken süreç kendiliğinden yeniden başlar"
+      ]
+    },
+    {
+      id: "lastiksayar",
+      title: "Lastiksayar",
+      shortDescription: "Günde ~1.200 lastiğin yanağındaki marka, ebat ve DOT bilgisini okuyup etiketleyen sistem.",
+      fullDescription: "Birden çok OCR motorunu birleştirerek %94–96 okuma doğruluğuna ulaştım. Yazı bulma modelini TensorRT ile hızlandırarak okuma süresini yaklaşık 2,2 kat kısalttım. Siemens S7 PLC, etiket yazıcısı ve QR okuyucu sürücülerini yazdım.",
+      technologies: ["Python", "OCR", "TensorRT", "Siemens S7 PLC", "FastAPI", "PostgreSQL", "React"],
+      category: "Görüntü İşleme",
+      org: "İyex Teknoloji · kapalı kaynak",
+      diagram: "lastik",
+      features: [
+        "Birden çok OCR motorunun birleşimi: %94–96 okuma doğruluğu",
+        "TensorRT ile hızlandırılmış yazı bulma: okuma süresi ~2,2 kat kısa",
+        "Siemens S7 PLC, etiket yazıcısı ve QR okuyucu sürücüleri"
+      ]
+    },
     {
       id: "goren-goz",
       title: "Gören Göz",
@@ -317,7 +348,6 @@ export const portfolioData: ProfileData = {
       name: "Çağatay Yağmur",
       role: "Data Engineer",
       company: "BIS",
-      email: "cagataygmr@gmail.com",
       location: "İstanbul"
     },
     {
@@ -325,7 +355,6 @@ export const portfolioData: ProfileData = {
       name: "Mehmet Emre Doğan",
       role: "Software Developer",
       company: "Emar Proje",
-      email: "med@mehmetemredogan.tr",
       location: "Kayseri"
     },
     {
@@ -333,7 +362,6 @@ export const portfolioData: ProfileData = {
       name: "Yavuz Akay",
       role: "Kurucu",
       company: "İyex Teknoloji",
-      email: "yavuz.akay@iyexteknoloji.com",
       location: "Ankara"
     }
   ]
