@@ -4,6 +4,7 @@ import { asamalar } from '../dersler';
 import { etkinAsama, kurs, medium } from '../dersler-elle';
 import { Asama } from '../types';
 import Reveal from '../components/Reveal';
+import ProgressRing from '../components/ProgressRing';
 import { useInView } from '../hooks/useInView';
 import { motionAllowed } from '../utils/motion';
 
@@ -45,35 +46,6 @@ const genel = [...sayimlar.values()].reduce(
 const konuSayisi = asamalar.reduce((n, a) => n + a.moduller.reduce((k, m) => k + m.bolumler.length, 0), 0);
 
 const asamaId = (no: number) => `asama-${no}`;
-
-// İlerleme çubuğu: ekrana girince soldan dolar (yalnız transform).
-const Ilerleme: React.FC<{ etiket: string; deger: number; toplam: number }> = ({ etiket, deger, toplam }) => {
-  const [ref, inView] = useInView<HTMLDivElement>(0.4, motionAllowed());
-  const oran = toplam ? deger / toplam : 0;
-  return (
-    <div ref={ref}>
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="text-muted">{etiket}</p>
-        <p className="font-medium tabular-nums">
-          {deger} / {toplam} <span className="sr-only">ders</span>
-        </p>
-      </div>
-      <div
-        role="progressbar"
-        aria-label={etiket}
-        aria-valuemin={0}
-        aria-valuemax={toplam}
-        aria-valuenow={deger}
-        className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-gray-100"
-      >
-        <div
-          className="h-full origin-left rounded-full bg-brand transition-transform duration-600 ease-out"
-          style={{ transform: `scaleX(${inView ? oran : 0})` }}
-        />
-      </div>
-    </div>
-  );
-};
 
 // Aşama kutusu: numara, ad, modül çizgileri. Ekrana girince çizgiler sırayla dolar.
 const Kutu: React.FC<{ asama: Asama; index: number; onAc: (no: number) => void }> = ({ asama, index, onAc }) => {
@@ -251,9 +223,10 @@ const Dersler: React.FC = () => {
             işler ve tek Medium yazısıdır.
           </p>
         </div>
-        <div className="space-y-6 lg:pt-2">
-          <Ilerleme etiket="Ders yazıldı" deger={genel.hazir} toplam={genel.ders} />
-          <Ilerleme etiket="Medium yazısı yayımlandı" deger={genel.yayimlanan} toplam={genel.ders} />
+        {/* İki halka: telefonda yan yana, geniş ekranda sağ sütunda dengeli */}
+        <div className="grid grid-cols-2 gap-6 sm:gap-10 lg:pt-2">
+          <ProgressRing label="Ders yazıldı" value={genel.hazir} max={genel.ders} />
+          <ProgressRing label="Medium yazısı yayımlandı" value={genel.yayimlanan} max={genel.ders} />
         </div>
       </section>
 

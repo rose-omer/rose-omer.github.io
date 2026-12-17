@@ -33,6 +33,37 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', update);
   }, []);
 
+  // Okuma çubuğu: kaydırma oranı scaleX ile. Kare başına bir güncelleme, yeniden çizim yok.
+  const progRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const bar = progRef.current;
+    if (!bar) return;
+    // Sayfa değişince sıfırdan başlar.
+    bar.style.transform = 'scaleX(0)';
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      bar.style.transform = `scaleX(${p})`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    // İçerik boyu değişince (açılan bölüm, yüklenen görsel) oran yeniden hesaplanır.
+    const ro = new ResizeObserver(schedule);
+    ro.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      ro.disconnect();
+    };
+  }, [pathname]);
+
   // Etkin bağlantının altındaki çizgi: 100px taban, scaleX ile genişlik.
   const placed = useRef(false);
   useLayoutEffect(() => {
@@ -168,6 +199,16 @@ const Navbar: React.FC = () => {
           <span aria-hidden="true" />
         </button>
       </div>
+
+      {/* Okuma çubuğu: üst çubuğun alt kenarının hemen altında; kıl çizgiyle ve etkin çizgiyle çakışmaz. Menü açıkken gizlenir. */}
+      <span
+        ref={progRef}
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-full z-[1] h-0.5 origin-left bg-brand motion-safe:transition-[transform,opacity] motion-safe:duration-150 motion-safe:ease-out ${
+          open ? 'opacity-0' : 'opacity-100'
+        }`}
+        style={{ transform: 'scaleX(0)' }}
+      />
 
       <div
         ref={panelRef}
